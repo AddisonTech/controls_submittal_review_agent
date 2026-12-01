@@ -1,4 +1,4 @@
-CONTROLS SUBMITTAL REVIEW AGENT - v2
+CONTROLS SUBMITTAL REVIEW AGENT - v2.1
 Addison Smith (addsmi1720) - AGENT PRO, ECPI University - MIT License
 
 At a glance
@@ -126,8 +126,22 @@ v1 results (2026-11-17, gemma3:4b, prompt p2-v4, submittal_review)
   Limitation: synthetic sets built by the project's own generator in a
   deliberate test notation; the holdout is one set with 5 seeded errors.
 
-Quick start on a fresh Windows PC
-  1. Install Python 3.11 or newer (python.org) and Git for Windows.
+FIRST_RUN
+---------
+  git clone https://github.com/AddisonTech/controls_submittal_review_agent.git
+  cd controls_submittal_review_agent
+  powershell -ExecutionPolicy Bypass -File .\setup.ps1
+    (checks Python 3.12, Git and Ollama and links any that are missing, builds
+    .venv, pulls gemma3:4b, runs one synthetic job, prints the scorecard, PASS)
+  .venv\Scripts\python.exe -m improve run --job demo --input tests\fixtures\seeded
+  .venv\Scripts\python.exe -m improve review --job demo --list
+  .venv\Scripts\python.exe -m improve review --job demo --id F-xxxxxxxx --verdict accepted --reason "checked on the IO sheet"
+  .venv\Scripts\python.exe -m improve eval
+Job data and logs go to Documents\submittal_review_jobs (setup.ps1 -JobsDir
+D:\path to change it), never into the repo.
+
+Quick start on a fresh Windows PC (by hand, without setup.ps1)
+  1. Install Python 3.12 (python.org) and Git for Windows.
   2. Install Ollama for Windows (ollama.com), leave it running, then:
        ollama pull gemma3:4b
   3. In PowerShell:
@@ -136,7 +150,7 @@ Quick start on a fresh Windows PC
        py -m venv .venv
        .venv\Scripts\python.exe -m pip install -r requirements.txt
        .venv\Scripts\python.exe -m pytest -q
-     The last line should read "191 passed" (the tests need neither Ollama
+     The last line should read "216 passed" (the tests need neither Ollama
      nor an API key; the Claude API is mocked).
   4. Run a review on the seeded example:
        .venv\Scripts\python.exe -m submittal_review --input tests\fixtures\seeded --output out
@@ -145,6 +159,63 @@ Quick start on a fresh Windows PC
      variable (never in a file in this folder), then add
      --engine claude-haiku or --engine claude-sonnet to either command.
 The full install, model and run notes follow below.
+
+How it improves (v2.1)
+----------------------
+The model does not change. The approved rule library (rules\library.json),
+the prompts and the test sets do, and only through a person and a gate.
+Every finding has a stable id (F- and 8 hex characters, the same in every
+run of the same package). Logs are JSONL, one file per job, in the jobs
+folder outside the repo.
+
+  python -m improve run --job J --input PACKAGE      review into the job folder
+  python -m improve review --job J --list            findings with stable ids
+  python -m improve review --job J --id F-... --verdict accepted|rejected|edited --reason "..." [--corrected "..."]
+  python -m improve review --job J --from-csv        verdicts from review_report.csv
+  python -m improve review --job J --minutes-spent 20 --minutes-manual 90
+  python -m improve miss --job J --document points --where "row 14" --tag AHU-01-SAT --category "wrong point type" --what "..."
+  python -m improve propose                          draft rules from repeats
+  python -m improve approve P-0001 --reason "..." [--field F --must-match RE | --must-not-match RE]
+  python -m improve reject P-0001 --reason "..."
+  python -m improve eval [--accept]                  dev sets, scorecard saved
+  python -m improve gate                             fails on any lost ground
+  python -m improve history                          scorecards per version
+  python -m improve holdout-register --name N --seeded DIR --clean DIR
+  python -m improve holdout-score --name N           once, then sealed
+  python -m improve smoke                            one synthetic job
+(Run each as .venv\Scripts\python.exe -m improve ... from the repo folder.)
+
+  1. Review: the engineer records accepted, rejected or edited for each
+     finding with a one line reason (an edit keeps the original and the
+     corrected text), and records each issue the agent missed with its
+     document, page or sheet, tag, category and what was wrong.
+  2. Propose: two or more rejected comments of the same rule, kind and tag
+     shape draft a suppress rule; two or more misses of the same document,
+     category and tag shape draft a check rule (the reviewer supplies the
+     field and pattern). Drafts and their evidence go to
+     <jobs>\_proposals\pending.json. A pattern that also covers an accepted
+     finding is not drafted.
+  3. Approve: the draft goes into the library only if the gate passes with
+     it in (seeded errors caught not lower, wrong comments and clean twin
+     comments not higher than the baseline). The library version bumps
+     (1.0.0 -> 1.1.0) and the scorecard becomes the new baseline. The library
+     keeps evidence counts, never job text. Rejected drafts are kept with the
+     reason and never proposed again.
+  4. Eval and gate: every scorecard records the library version and hash, the
+     prompt version and hash, the model and the git commit. The gate also
+     fails if the prompt text or the library changed without a version bump.
+     scorecards\history.jsonl holds every scorecard with three headline
+     numbers from the logs: share of findings accepted, catch rate against
+     human found issues, and reviewer minutes saved when the log has them.
+  5. Holdouts: the v1 holdout stays sealed; eval, gate and approve refuse
+     it. A new holdout is registered before any run (input, label and metric
+     script hashes in eval_sets\holdout_registry.json) and scored once.
+
+Baseline scorecard (2026-12-01, gemma3:4b, library 1.0.0, prompt p2-v4,
+scorecards\scorecard_20261201_160907.json): 20 of 20 seeded errors caught,
+0 wrong comments, 0 comments on the clean twins, 8 unresolved, 187.1 s for
+the 8 sets. The same numbers as the v1 benchmark baseline, so the loop
+changed nothing in the review. The v1 holdout result is untouched.
 
 What this is
 ------------
@@ -293,10 +364,16 @@ Files
   validation/v2/RUNS.md        every v2 run with its scores and spend
   validation/v2/results/       one JSON result per v2 run
   validation/v2/spend_ledger.jsonl   every Claude call with its usage and cost
+  setup.ps1                    one command setup on a fresh Windows PC (v2.1)
+  rule_library.py              applies approved library rules at N8 (v2.1)
+  rules/library.json           the approved rule library, versioned (v2.1)
+  improve/                     the improvement loop: python -m improve (v2.1)
+  scorecards/                  saved scorecards, the baseline and history.jsonl (v2.1)
+  tests/test_improve.py        tests for every improve command and the full loop
 
 Install (Windows 11)
 --------------------
-1. Install Python 3.11 or newer from python.org.
+1. Install Python 3.12 from python.org.
 2. Open PowerShell in this folder and create a virtual environment:
      py -m venv .venv
 3. Install the libraries:
@@ -406,7 +483,7 @@ Run the tests
 -------------
   .venv\Scripts\python.exe -m pytest -q
 
-A pass is every test green. The last line reads "191 passed". The tests never
+A pass is every test green. The last line reads "216 passed". The tests never
 call a real model; they use recorded replies, a fake local Ollama server and a
 mocked Claude client, and need no API key.
 

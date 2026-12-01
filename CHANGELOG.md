@@ -272,3 +272,65 @@ pinned by SHA-256 in validation\v2\HOLDOUT_V2.md.
   Sonnet 5.5 $11.93 across 4 runs), from validation\v2\spend_ledger.jsonl. gemma3:4b runs cost nothing.
 - Limitation: all v2 material is public or synthetic and laid out in one fixed format; the holdout comes from the
   same generator as dev; real exported submittals are untested.
+
+## v2.1 - released 2026-12-01: continuous improvement loop and one command setup
+
+The model does not change. The approved rule library, the prompts and the test sets improve, and only through a
+person and a gate. With the library empty (1.0.0) every review is the same as v2.0.0: the review reports of all
+eight development sets matched the previous commit line for line, with recorded and with oracle replies.
+
+### Built
+
+- Rule library - implemented: rule_library.py and rules\library.json (1.0.0, no rules). Two rule kinds, applied at
+  N8 after the built-in R1 to R5: suppress (a known false alarm pattern of rule, finding kind and entity is held back
+  to UNRESOLVED with the library rule named, so a reviewer can still overrule it) and check (every points, drawings or
+  sequence record whose tag fits the scope must have a field that matches, or does not match, a pattern; a failing
+  record is issued by code with its row, sheet or line). Every firing is written to audit_log.jsonl; run_log.txt and
+  the audit log name the library version in force. N8 now always writes library_events (empty with an empty library).
+- Verdict and miss log - implemented: python -m improve review and miss. Every finding has a stable id, F- plus 8 hex
+  characters of the SHA-256 of the review name and finding id, identical in every run of the same package. Verdicts
+  (accepted, rejected or edited, a one line reason, the reviewer; an edit keeps the original and the corrected text),
+  misses (document, page or sheet, tag or point, category, what was wrong) and reviewer minutes go to
+  findings_log.jsonl in the job folder. The jobs folder is outside the repo (Documents\submittal_review_jobs by
+  default) and a jobs folder inside the repo is refused. review also reads reviewer_decision and reviewer_note from
+  review_report.csv. Both the v1 and the v2 review reports can be logged; only v1 findings feed proposals.
+- Proposals - implemented: python -m improve propose groups two or more rejected comments of the same rule, finding
+  kind and tag shape into a drafted suppress rule, and two or more misses of the same document, category and tag shape
+  into a drafted check rule whose field and pattern the reviewer supplies at approval. A pattern that also covers an
+  accepted or edited finding is not drafted. Drafts with their evidence go to <jobs>\_proposals\pending.json.
+  approve adds one draft to the library only when the gate passes with it in, bumps the library version, and makes
+  that scorecard the baseline; the library keeps evidence counts, never job text. reject keeps the draft and its
+  reason in rejected.jsonl and the same signature is never proposed again.
+- Eval, scorecard and gate - implemented: python -m improve eval runs the frozen development pairs (fixtures, dev_a,
+  dev_b, dev_c, each with its clean twin) and prints seeded errors caught, wrong comments, comments on clean twins,
+  seeded misses by rule, human-found misses by category, run time and the change from the last saved scorecard. Each
+  scorecard is saved in scorecards\ with the library version and hash, the prompt version and hash, the model and the
+  git commit, and appended to scorecards\history.jsonl with three headline numbers from the logs (share of findings
+  accepted, catch rate against human found issues, reviewer minutes saved). gate fails when seeded errors caught drop,
+  wrong comments or clean twin comments rise, or the prompt or the library changed without a version bump.
+- Holdouts - the v1 holdout stays sealed: tools\validate.py and eval_sets\holdout_registration.json are unchanged,
+  and eval, gate, approve and smoke refuse every registered holdout. python -m improve holdout-register pins a new
+  pair (input, label and metric script hashes, the metric script being improve\scorecard.py) in
+  eval_sets\holdout_registry.json before any run; it refuses a pair that shares files with a development set.
+  holdout-score scores it once, refuses if anything changed, records the result in validation\results\ and refuses
+  a second run. No new holdout is registered in this release.
+- Setup - implemented: setup.ps1 checks for Python 3.12, Git and Ollama and names the official download page for each
+  one missing (it never downloads an installer), builds .venv, installs requirements.txt, starts Ollama if needed,
+  pulls gemma3:4b, creates the jobs folder (Documents\submittal_review_jobs by default, -JobsDir to change; saved in
+  local_settings.json, which git ignores) and runs python -m improve smoke on one synthetic job, ending in PASS or
+  FAIL with the scorecard. README.txt has a FIRST_RUN section.
+- Tests: tests\test_improve.py, 25 tests, every command plus a full loop on a small synthetic job (run, verdicts and
+  misses, propose, a gate failure, approve, the rerun catching the missed issue, gate, no repeat proposals). The
+  phase 1 test that lists the CLI-set state fields now names rule_library. 216 tests in all.
+- Version: submittal_review.py 2.1.0, rule library 1.0.0, prompt p2-v4 (unchanged). spec_review.py is unchanged at
+  2.0.0 and prompt v2-p3.
+
+### Result
+
+- 2026-12-01, python -m improve eval --accept, gemma3:4b, library 1.0.0, prompt p2-v4, on the 8 development sets:
+  20 of 20 seeded errors caught, 0 wrong comments, 0 comments on clean twins, 8 unresolved, 187.1 s. Identical to
+  benchmarks\baseline.json from v1, so the loop changed nothing in the review. Saved as the first baseline,
+  scorecards\scorecard_20261201_160907.json. The v1 holdout (5 of 5, 0 wrong) was not rescored and its registration
+  and metric script hashes still match. Recorded at commit 5cdd1b6, the last code commit of this release.
+- The same three numbers came out of two earlier gemma3:4b runs of the same code during the release (an eval and a
+  python -m improve gate, which passed), so the result is stable run to run at temperature 0.

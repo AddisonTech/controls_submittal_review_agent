@@ -1,0 +1,1 @@
+{"at": "2026-12-01T16:09:06", "agent_version": "2.1.0", "library_version": "1.0.0", "prompt_version": "p2-v4", "git_commit": "5cdd1b6", "model": "ollama:gemma3:4b", "caught": 20, "seeded_errors": 20, "wrong_comments": 0, "clean_twin_comments": 0, "share_accepted": null, "catch_rate": null, "minutes_saved": null, "baseline": true, "scorecard": "scorecard_20261201_160907.json"}
