@@ -16,7 +16,19 @@ from typing import Optional
 from improve import ROOT
 
 LOCAL_SETTINGS = ROOT / "local_settings.json"
-DEFAULT_JOBS_DIR = Path.home() / "Documents" / "submittal_review_jobs"
+
+
+def documents_folder() -> Path:
+    """The user's Documents folder, as Windows reports it (it may be redirected), else home\\Documents."""
+    if os.name == "nt":
+        import ctypes
+        buf = ctypes.create_unicode_buffer(260)
+        if ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, buf) == 0 and buf.value:  # 5 = CSIDL_PERSONAL
+            return Path(buf.value)
+    return Path.home() / "Documents"
+
+
+DEFAULT_JOBS_DIR = documents_folder() / "submittal_review_jobs"
 PROPOSALS = "_proposals"  # folder in the jobs root for pending, rejected and approved drafts
 JOB_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")
 LOG_NAME = "findings_log.jsonl"
@@ -30,7 +42,7 @@ def inside_repo(path: Path) -> bool:
 def jobs_root(arg: Optional[str] = None) -> Path:
     raw = arg or os.environ.get("SUBMITTAL_JOBS_DIR")
     if not raw and LOCAL_SETTINGS.is_file():
-        raw = json.loads(LOCAL_SETTINGS.read_text(encoding="utf-8")).get("jobs_dir")
+        raw = json.loads(LOCAL_SETTINGS.read_text(encoding="utf-8-sig")).get("jobs_dir")
     root = Path(raw).expanduser().resolve() if raw else DEFAULT_JOBS_DIR
     if inside_repo(root):
         raise SystemExit(f"The jobs folder {root} is inside the repo. Job data never lives in the repo; "

@@ -380,3 +380,27 @@ def test_smoke_runs_one_synthetic_job(env, capsys):
     out = capsys.readouterr().out
     assert "SMOKE PASS" in out and "seeded errors caught      5 of 5" in out
     assert logs.read_run(logs.resolve_run(env.jobs / "sample_job", "latest"))["findings"]
+
+
+# ---- setup.ps1 and the jobs folder setting ------------------------------------------
+
+def test_setup_script_links_only_official_pages_and_downloads_no_installer():
+    import re
+    text = (ROOT / "setup.ps1").read_text(encoding="utf-8")
+    urls = set(re.findall(r"https?://[^\s\"')]+", text))
+    assert urls == {"https://www.python.org/downloads/windows/", "https://git-scm.com/download/win",
+                    "https://ollama.com/download/windows", "http://localhost:11434/api/tags"}
+    for word in ("Invoke-WebRequest", "Start-BitsTransfer", "DownloadFile", "curl ", "wget ", "winget ", "choco "):
+        assert word not in text
+    assert "ollama pull $Model" in text and "improve smoke" in text and '$Model = "gemma3:4b"' in text
+
+
+def test_local_settings_choose_the_jobs_folder_and_stay_out_of_git(tmp_path, monkeypatch):
+    from improve import paths
+    settings = tmp_path / "local_settings.json"
+    settings.write_text(json.dumps({"jobs_dir": str(tmp_path / "jobs")}), encoding="utf-8-sig")  # PowerShell may add a BOM
+    monkeypatch.setattr(paths, "LOCAL_SETTINGS", settings)
+    monkeypatch.delenv("SUBMITTAL_JOBS_DIR", raising=False)
+    assert paths.jobs_root() == (tmp_path / "jobs").resolve()
+    assert "local_settings.json" in (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
+    assert paths.DEFAULT_JOBS_DIR.name == "submittal_review_jobs" and not paths.inside_repo(paths.DEFAULT_JOBS_DIR)
