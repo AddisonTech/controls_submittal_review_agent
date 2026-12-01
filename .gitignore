@@ -30,3 +30,7 @@ models/
 *.pt
 *.pth
 *.onnx
+
+# Improvement loop: eval run folders and the per-machine settings written by setup.ps1
+scorecards/runs/
+local_settings.json
