@@ -37,9 +37,11 @@ import pdfplumber
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field, field_validator
 
+import rule_library as rl
+
 # Future (P0-C1): native Visio and spreadsheet sources, revision-to-revision compare, riser and BOM quantity checks.
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 HERE = Path(__file__).resolve().parent
 DEFAULT_RESPONSES = HERE / "tests" / "fixtures" / "recorded_responses.json"
 DEFAULT_CONFIG = HERE / "review_config.json"
@@ -66,7 +68,8 @@ FORBIDDEN_PHRASES = ("approved", "approve", "reject", "no exceptions taken", "re
 FROZEN_DATASETS = HERE / "tests" / "fixtures" / "datasets.json"  # P4-C3: full prompt text is logged only for these
 FROZEN_EVAL_SETS = HERE / "eval_sets" / "datasets.json"  # P5-C2: the generated evaluation sets, frozen the same way
 # Future (P5-C1): severity weighting of misses, named as future work in the project statement.
-# Future (P5-C3): group rejected comments by rule, adjust that rule by hand, rerun the P4-C7 benchmark.
+# v2.1 (P5-C3): rejected comments and human-found misses are logged and grouped by `python -m improve`; a person
+# approves each drafted rule into rules/library.json only after the gate passes with it in (rule_library.py).
 # Future (P5-C4): batched model calls if finding counts get large.
 # Future (P5-C5): parallel runs across the packages of one project.
 # Future (P5-C6): automated enforcement of the ship checklist in CI.
@@ -268,6 +271,7 @@ class RunMetadata(BaseModel):
     dataset: str = "not a frozen synthetic dataset"  # P4-C3: dataset and generator version when the input matches one
     full_text_logging: bool = False  # P4-C3: full prompts and replies only for frozen synthetic datasets
     code_version: str = "n/a"  # P4-C3: git commit when available, plus the script's SHA-256
+    rule_library_version: str = "n/a"  # v2.1: the approved rule library in force, its version and rule count
 
 
 class ReviewOutputs(BaseModel):
@@ -346,6 +350,8 @@ class ReviewState(TypedDict, total=False):
     convention_findings: list[ClassifiedFinding]  # N8
     unresolved_findings: list[ClassifiedFinding]  # N8
     review_outputs: ReviewOutputs  # N9
+    rule_library: dict  # set by CLI (v2.1): approved library rules, applied at N8
+    library_events: list[dict]  # N8 (v2.1): each library rule that held or issued a comment
 
 
 # ---------------------------------------------------------------------------
@@ -1306,6 +1312,20 @@ def n8_order(state: ReviewState) -> dict:
         gated.append(c)
     classified = gated
     errors = [c for c in classified if c.verdict == "real_error"]
+    lib = state.get("rule_library") or {}
+    held, events = [], []
+    if lib.get("rules"):  # v2.1: approved library rules; an empty library leaves N8 exactly as it was
+        kept = []
+        for c in errors:
+            rule = rl.suppressing_rule(lib, c.finding.finding_id, c.finding.rule_id, c.finding.affected_entity_key)
+            if rule is None:
+                kept.append(c)
+                continue
+            held.append(c.model_copy(update={"verdict": "unresolved", "reason": f"not issued: held by library rule "
+                                             f"{rule['id']} ({rule.get('reason', 'known false alarm')}); model said: {c.reason}"}))
+            events.append({"event": "library_rule_fired", "rule": rule["id"], "action": "held",
+                           "finding_id": c.finding.finding_id})
+        errors = kept
     errors.sort(key=lambda c: (c.finding.rule_id, (_sheets_of(c.finding) or ["~"])[0], c.finding.finding_id))
     comments = [ReviewComment(
         finding_id=c.finding.finding_id, rule_id=c.finding.rule_id, affected_entity_key=c.finding.affected_entity_key,
@@ -1314,10 +1334,20 @@ def n8_order(state: ReviewState) -> dict:
         reason=c.reason, suggested_fix=FIX_TEMPLATES[c.finding.rule_id].format(
             entity=c.finding.affected_entity_key, reason=c.finding.candidate_reason, spare=cfg.spare_io_threshold_pct),
     ) for c in errors]
+    if lib.get("rules"):
+        for hit in rl.run_checks(lib, state):  # v2.1: approved code checks, issued by code with their source line
+            comments.append(ReviewComment(
+                finding_id=hit["finding_id"], rule_id=hit["rule_id"], affected_entity_key=hit["entity"],
+                cited_sheets=hit["sheets"], evidence_lines=hit["evidence_lines"], context_sheet_numbers=[],
+                verdict="real_error", supporting_quote=hit["quote"], reason=hit["reason"], suggested_fix=hit["fix"]))
+            events.append({"event": "library_rule_fired", "rule": hit["rule_id"], "action": "issued",
+                           "finding_id": hit["finding_id"], "evidence": hit["evidence_lines"]})
     conventions = [c for c in classified if c.verdict == "drafting_convention"]
-    unresolved = [c for c in classified if c.verdict == "unresolved"]
-    print(f"[N8 order] {len(comments)} comments, {len(conventions)} conventions, {len(unresolved)} unresolved")
-    return {"ordered_comments": comments, "convention_findings": conventions, "unresolved_findings": unresolved}
+    unresolved = [c for c in classified if c.verdict == "unresolved"] + held
+    print(f"[N8 order] {len(comments)} comments, {len(conventions)} conventions, {len(unresolved)} unresolved"
+          + (f", {len(events)} library rule events" if events else ""))
+    return {"ordered_comments": comments, "convention_findings": conventions, "unresolved_findings": unresolved,
+            "library_events": events}
 
 
 def _other_block(n: int, c: ClassifiedFinding, cfg: ReviewConfig) -> list[str]:
@@ -1509,7 +1539,8 @@ def write_run_summary(state: dict, run_dir: Path, seconds: float) -> dict:
 # Decision: single-shot run; the only memory is this run's state; every node, rule and stop is written to an audit log
 # Future (P1-C5): a static HTML report with the cited sheets shown beside each comment.
 def run_review(input_folder: Path, output_folder: Path, client: ClassifierClient,
-               config: Optional[ReviewConfig] = None, config_file: str = "", config_sha256: str = "") -> ReviewState:
+               config: Optional[ReviewConfig] = None, config_file: str = "", config_sha256: str = "",
+               rule_library: Optional[dict] = None) -> ReviewState:
     input_folder, output_folder = Path(input_folder).resolve(), Path(output_folder).resolve()
     if output_folder == input_folder or input_folder in output_folder.parents:
         raise ValueError("The output folder must not be inside the input folder.")
@@ -1521,13 +1552,16 @@ def run_review(input_folder: Path, output_folder: Path, client: ClassifierClient
     while run_dir.exists():  # never overwrite an earlier run
         run_dir, n = output_folder / f"{stamp}_{n}", n + 1
     config = config or ReviewConfig()
+    lib = rule_library if rule_library is not None else rl.load_library()
     meta = RunMetadata(run_id=run_dir.name, started_at=datetime.now().isoformat(timespec="seconds"),
                        input_folder=str(input_folder), output_run_folder=str(run_dir), classifier_name=client.name,
                        config_file=config_file or "defaults", config_sha256=config_sha256 or "n/a",
                        config_values=config.model_dump_json(),
-                       model_digest=getattr(client, "model_digest", "n/a"), **run_identity(input_folder))
+                       model_digest=getattr(client, "model_digest", "n/a"),
+                       rule_library_version=f"{lib['library_version']} ({len(lib['rules'])} rules)",
+                       **run_identity(input_folder))
     state: dict = {"submittal_folder_path": str(input_folder), "output_folder_path": str(run_dir),
-                   "run_metadata": meta, "review_config": config}
+                   "run_metadata": meta, "review_config": config, "rule_library": lib}
     audit = [{"event": "run_start", "at": meta.started_at, **json.loads(meta.model_dump_json())}]
     started = last = time.monotonic()
     try:
@@ -1546,6 +1580,8 @@ def run_review(input_folder: Path, output_folder: Path, client: ClassifierClient
                                       "evidence": [json.loads(e.model_dump_json()) for e in f.evidence],
                                       "entity_spellings": sorted({(e.tag_raw, e.alias_of or "") for e in
                                                                   xref.get(f.affected_entity_key, [])})})
+                if node == "N8_order":
+                    audit.extend((output or {}).get("library_events", []))
         audit.append({"event": "run_end", "seconds": round(time.monotonic() - started, 3)})
     except BaseException as exc:  # keep a partial audit log for any stop, including Ctrl-C
         audit.append({"event": "run_stopped", "seconds": round(time.monotonic() - started, 3),

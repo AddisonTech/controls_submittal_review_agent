@@ -149,7 +149,7 @@ def test_same_input_gives_the_same_report_every_run(tmp_path):
 def test_a_run_starts_from_only_what_the_cli_sets(tmp_path):
     state = sr.run_review(CLEAN, tmp_path, sr.RecordedResponseClient(RESPONSES))
     node_fields = set(sr.ReviewState.__annotations__) - {"submittal_folder_path", "output_folder_path",
-                                                          "run_metadata", "review_config"}
+                                                          "run_metadata", "review_config", "rule_library"}
     assert node_fields <= set(state)  # every node field was written by this run's nodes
 
 

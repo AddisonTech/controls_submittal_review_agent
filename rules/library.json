@@ -1,0 +1,6 @@
+{
+  "library_version": "1.0.0",
+  "prompt_version": "p2-v4",
+  "note": "Approved rules only. Written by python -m improve approve after the gate passes; never edited by a review run.",
+  "rules": []
+}
