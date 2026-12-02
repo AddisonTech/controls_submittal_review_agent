@@ -1,0 +1,38 @@
+{
+  "case_version": 1,
+  "case_id": "C-151ec5ec",
+  "source": "synthetic",
+  "source_tag": "seeded fixture example",
+  "created_on": "2026-12-02",
+  "marked_at": "2026-12-02",
+  "reviewer": "synthetic example",
+  "review": "submittal_review",
+  "package": {
+    "path": "tests/fixtures/seeded",
+    "sha256": {
+      "drawings.pdf": "60bd0b03bef632ee358101f5611cae95fac218f844a13ac081ef9f31f66eb2a2",
+      "points.xlsx": "407b420312cf217f2be74efdd187171a670d1c8596830dfc2f03cefaf1c2b445",
+      "sequence.txt": "48ce48b66482b7e6b543658ec827ebd5b04a6c6f9c4edf1f13172b5e8fa29ae7"
+    }
+  },
+  "from_run": null,
+  "mark": "wrong",
+  "expect": "finding",
+  "match": {
+    "finding_id": "R5:CBL-001"
+  },
+  "must_mention": [
+    "G-002",
+    "W-101"
+  ],
+  "ties_to": {
+    "rule": "R5",
+    "standard": ""
+  },
+  "ref": "G-002 W-101",
+  "excerpt": "CABLE: CBL-001 | LENGTH_FT: 340",
+  "agent_said": "The riser and the wiring sheet show different lengths for the same cable. | Suggested fix: Confirm the length of CBL-001 and show the same value on every sheet (lengths differ by 15.6 percent, over 10).",
+  "correct_comment": "CBL-001 shows different lengths on riser G-002 and wiring sheet W-101. Confirm the field length and show one value on both sheets.",
+  "note": "Example: right finding, the comment must name both sheets.",
+  "retired": null
+}

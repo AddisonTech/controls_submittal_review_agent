@@ -38,7 +38,8 @@ def env(tmp_path):
     shutil.copyfile(rl.LIBRARY_PATH, lib)
 
     def run(command, *args, client=None):
-        base = ["--jobs-dir", str(tmp_path / "jobs"), "--library", str(lib), "--scorecards-dir", str(tmp_path / "cards"),
+        base = ["--jobs-dir", str(tmp_path / "jobs"), "--cases-dir", str(tmp_path / "cases"),
+                "--library", str(lib), "--scorecards-dir", str(tmp_path / "cards"),
                 "--runs-dir", str(tmp_path / "runs"), "--registry", str(tmp_path / "registry.json"),
                 "--results-dir", str(tmp_path / "results")]
         return cli.main([command, *base, *args], client=client)

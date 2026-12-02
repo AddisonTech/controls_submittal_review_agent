@@ -34,3 +34,10 @@ models/
 # Improvement loop: eval run folders and the per-machine settings written by setup.ps1
 scorecards/runs/
 local_settings.json
+
+# Correction loop: the case store holds real client cases and lives outside the repo
+# (CSRA_CASES_DIR, default Documents\csra_cases); never commit a copy of it
+csra_cases/
+case_store/
+_gate/
+marks_run_*.json

@@ -1,0 +1,35 @@
+{
+  "case_version": 1,
+  "case_id": "C-c95d919d",
+  "source": "synthetic",
+  "source_tag": "seeded fixture example",
+  "created_on": "2026-12-02",
+  "marked_at": "2026-12-02",
+  "reviewer": "synthetic example",
+  "review": "submittal_review",
+  "package": {
+    "path": "tests/fixtures/clean",
+    "sha256": {
+      "drawings.pdf": "068887297e14a74b4a8ce31999cf6a9a8f3c225181eee01b033947e51e8bf8e9",
+      "points.xlsx": "ef4a49e9f70e3d28c2717dc54c6c267faaa60710e29520d217562e4fc30a1179",
+      "sequence.txt": "a982be11d8dcacfdffc447e8a482f8f7f1497d1f0cdc22c673f63013d73665cc"
+    }
+  },
+  "from_run": null,
+  "mark": "false_alarm",
+  "expect": "silence",
+  "match": {
+    "finding_id": "R5:CBL-102"
+  },
+  "must_mention": [],
+  "ties_to": {
+    "rule": "R5",
+    "standard": ""
+  },
+  "ref": "W-102 T-201",
+  "excerpt": "NOTE: CABLE LENGTHS ON THIS TYPICAL ARE NOMINAL. FIELD LENGTHS PER PANEL WIRING SHEET.",
+  "agent_said": "(example) a model that calls every finding an error raises R5:CBL-102 here",
+  "correct_comment": "",
+  "note": "Example: the typical's note covers the length difference; stay silent.",
+  "retired": null
+}

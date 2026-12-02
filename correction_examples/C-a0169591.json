@@ -1,0 +1,35 @@
+{
+  "case_version": 1,
+  "case_id": "C-a0169591",
+  "source": "synthetic",
+  "source_tag": "seeded fixture example",
+  "created_on": "2026-12-02",
+  "marked_at": "2026-12-02",
+  "reviewer": "synthetic example",
+  "review": "submittal_review",
+  "package": {
+    "path": "tests/fixtures/seeded",
+    "sha256": {
+      "drawings.pdf": "60bd0b03bef632ee358101f5611cae95fac218f844a13ac081ef9f31f66eb2a2",
+      "points.xlsx": "407b420312cf217f2be74efdd187171a670d1c8596830dfc2f03cefaf1c2b445",
+      "sequence.txt": "48ce48b66482b7e6b543658ec827ebd5b04a6c6f9c4edf1f13172b5e8fa29ae7"
+    }
+  },
+  "from_run": null,
+  "mark": "right",
+  "expect": "finding",
+  "match": {
+    "finding_id": "R2:CP-01:AI-02:TYPE_MISMATCH"
+  },
+  "must_mention": [],
+  "ties_to": {
+    "rule": "R2",
+    "standard": ""
+  },
+  "ref": "IO-101",
+  "excerpt": "TAG: AHU-01-RAT | PANEL: CP-01 | TYPE: AI | TERM: AI-02",
+  "agent_said": "The IO sheet lands a temperature on an AI terminal while the points list calls it DI. | Suggested fix: Make the IO assignment at CP-01:AI-02 match between the IO sheet and the points list (drawing says AI, points list says DI).",
+  "correct_comment": "",
+  "note": "Example: a comment the reviewer confirmed; it must keep being raised.",
+  "retired": null
+}

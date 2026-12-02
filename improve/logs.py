@@ -102,10 +102,12 @@ def read_run(run_dir: Path) -> dict:
         if review == "submittal_review":
             text = row.get("reason", "") + (f" | Suggested fix: {row['suggested_fix']}" if row.get("suggested_fix") else "")
             entry = {"section": row.get("section", "comment"), "rule_id": row.get("rule_id", ""),
-                     "entity": row.get("entity", "")}
+                     "entity": row.get("entity", ""), "quote": row.get("supporting_quote", ""),
+                     "cited_sheets": row.get("cited_sheets", "")}
         else:
             text = row.get("reason", "")
-            entry = {"section": "comment", "rule_id": row.get("error_type", ""), "entity": row.get("where", "")}
+            entry = {"section": "comment", "rule_id": row.get("error_type", ""), "entity": row.get("where", ""),
+                     "quote": "", "cited_sheets": ""}
         findings.append({"stable_id": stable_id(review, fid), "finding_id": fid, "text": text, "csv_row": n,
                          "decision": (row.get("reviewer_decision") or "").strip().lower(),
                          "note": (row.get("reviewer_note") or "").strip(),
