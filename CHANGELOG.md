@@ -334,3 +334,56 @@ eight development sets matched the previous commit line for line, with recorded 
   and metric script hashes still match. Recorded at commit 5cdd1b6, the last code commit of this release.
 - The same three numbers came out of two earlier gemma3:4b runs of the same code during the release (an eval and a
   python -m improve gate, which passed), so the result is stable run to run at temperature 0.
+
+## Correction loop - 2026-12-02 (unreleased)
+
+Every reviewer correction becomes a regression case, and a prompt or rule change ships only when nothing that passed
+before fails. A person runs every step; nothing changes itself. Built on the v2.1 improvement loop: mark writes the same
+verdict and miss records, so propose and approve keep working from the same marks. submittal_review.py, the prompt
+(p2-v4) and the rule library (1.0.0) are unchanged, so reviews are the same as v2.1.
+
+### Built
+
+- Mark tool - implemented: python -m improve mark --job J walks a finished run's comments (right, wrong with the correct
+  comment, false alarm, skip) and then collects missed findings (tag, sheet or page, correct comment, rule R1 to R5 or
+  L-0000, or the standard or spec clause). Flag forms for one finding or one miss; --page writes a local HTML page in the
+  run folder (Content-Security-Policy default-src 'none', no network) that saves a JSON file for --import, which checks
+  every mark before saving any. right, wrong and false alarm also go to findings_log.jsonl as accepted, edited and
+  rejected, and missed as a miss. A run on a holdout, a package that is gone or a package changed since the run is
+  refused. Only the v1 review is marked; spec_review runs still go through improve review.
+- Case store - implemented: improve\cases.py. One JSON file per case: the package (folder and the SHA-256 of its three
+  files), expected finding or expected silence, the match (finding id, or tag with an optional rule), words the comment
+  must mention, the rule or standard, sheet or page, excerpt, what the agent said, the correct comment, date, source
+  (real or synthetic, from the frozen dataset check) and a source tag (the job, or --source-tag). Every mark is also
+  appended to marks.jsonl. The store is --cases-dir, CSRA_CASES_DIR, cases_dir in local_settings.json, then
+  Documents\csra_cases; a store inside the repo is refused and .gitignore covers csra_cases/, case_store/ and _gate/.
+  python -m improve cases lists them; cases --retire C-... --reason keeps a case but stops running it.
+- Gate - extended: python -m improve gate runs the 8 dev sets and every active case (the agent once per package; cases
+  on a dev package reuse that run) and compares item by item with the accepted baseline: each seeded error per dev
+  set, no wrong comment per seeded set, no comment per clean twin, and each case. It fails when any item that passed
+  now fails (a case whose package is gone or changed counts as not run), or when the dev totals lose ground as before.
+  The report lists newly fixed, newly broken, unchanged, new and open, with dev recall and wrong comments and case
+  recall and wrong comments (false alarm cases still raised), and is saved in <store>\_gate\reports. Every package
+  is checked against both holdout registries before any run. approve runs the same gate with the drafted rule in.
+- Accept - implemented: python -m improve accept makes the latest (or --report) PASS report the case baseline
+  (<store>\_gate\baseline.json, logged in accepted.jsonl) and saves its dev scorecard as scorecards\baseline.json.
+  It refuses a FAIL report and a report whose code, prompt, library, config or case set differs from what is in place.
+- Synthetic examples: correction_examples\ holds four cases on the seeded fixture and its clean twin (right, wrong,
+  false alarm, and one open missed case), built by tools\make_example_cases.py (--check verifies them). Every gate
+  runs them. No real case is in the repo.
+- Scrub check: tools\scrub_check.py scans staged files (or --since REF, or --files) for email addresses, user
+  profile paths, keys and tokens, IP addresses outside localhost and the documentation ranges, em and en dashes, case
+  files outside correction_examples or not marked synthetic, files from a case store, package files that are not in a
+  frozen synthetic dataset, and the terms in a private terms file outside the repo (CSRA_SCRUB_TERMS), whose hits
+  name only the term's line number. The Mantis-side scrub script and its term lists were not used here.
+- Tests: tests	est_correction_loop.py (17) and tests	est_scrub_check.py (4): mark by flags, interactive and page
+  import, real and changed packages, holdout refusals, case store location, case checks, gate pass and fail, newly
+  fixed and newly broken, not run cases, stale and failing reports refused by accept, approve through the gate.
+  test_improve.py now gives its commands a temporary case store.
+
+### Result
+
+- Tests with recorded replies and the test-only oracle; no model was called. The command line flow (run, mark
+  interactive, mark --page and --import, gate, accept, cases) was run end to end with recorded replies in a scratch
+  folder, and the page was exercised in a browser served from localhost. A gate with gemma3:4b was not run because
+  Ollama was not running, so no case baseline is accepted yet and scorecards\baseline.json is unchanged.

@@ -150,7 +150,7 @@ Quick start on a fresh Windows PC (by hand, without setup.ps1)
        py -m venv .venv
        .venv\Scripts\python.exe -m pip install -r requirements.txt
        .venv\Scripts\python.exe -m pytest -q
-     The last line should read "216 passed" (the tests need neither Ollama
+     The last line should read "237 passed" (the tests need neither Ollama
      nor an API key; the Claude API is mocked).
   4. Run a review on the seeded example:
        .venv\Scripts\python.exe -m submittal_review --input tests\fixtures\seeded --output out
@@ -216,6 +216,50 @@ scorecards\scorecard_20261201_160907.json): 20 of 20 seeded errors caught,
 0 wrong comments, 0 comments on the clean twins, 8 unresolved, 187.1 s for
 the 8 sets. The same numbers as the v1 benchmark baseline, so the loop
 changed nothing in the review. The v1 holdout result is untouched.
+
+Correction loop
+---------------
+Every correction you make on a review becomes a regression case, and no
+prompt or rule change ships unless nothing that passed before fails. You are
+the gate: nothing changes itself. Each command is
+.venv\Scripts\python.exe -m improve ... from the repo folder.
+
+Daily flow:
+  1. Review   run --job J --input PACKAGE
+  2. Mark     mark --job J
+              walks each comment: r right, w wrong (what it should say, the
+              sheet, words it must mention), f false alarm, s skip; then each
+              finding the agent missed (tag, sheet or page, the correct
+              comment, rule R1 to R5 or the spec clause). Also:
+                mark --job J --page          local HTML page, then --import FILE
+                mark --job J --id F-... --as right|wrong|false-alarm|missed
+                mark --job J --missed --tag T --ref SHEET --correct "..." --rule R2
+  3. Gate     gate
+              runs the agent on every saved case plus the dev sets and prints
+              newly fixed, newly broken, unchanged, recall and wrong comments.
+              FAIL if anything that passed in the accepted baseline fails now,
+              or the dev totals lose ground. Open cases (never passed) are
+              listed and do not block.
+  4. Accept   accept --reason "..."
+              makes the latest PASS report the baseline. It refuses a FAIL and
+              a report made with other code, prompt, library, config or cases.
+A prompt edit: bump PROMPT_VERSION, gate, accept, commit. A rule change goes
+through approve, which runs the same gate. cases lists the cases;
+cases --retire C-... --reason "..." stops one that no longer holds.
+
+Where cases live: one JSON file per case in the case store, set by
+CSRA_CASES_DIR (default Documents\csra_cases), outside the repo; a store
+inside the repo is refused. A case holds the package (folder and SHA-256 of
+its files), the expected finding or expected silence, the rule or standard,
+the sheet or page, an excerpt, the correct comment, the date and a source
+tag. Gate reports and the accepted case baseline go to <store>\_gate.
+
+Why real cases stay out of the repo: they quote client submittals, and this
+repo is public. It ships only four synthetic examples (correction_examples\,
+built from the seeded fixtures by tools\make_example_cases.py), which every
+gate also runs. Before a commit run tools\scrub_check.py (set
+CSRA_SCRUB_TERMS to a private terms file outside the repo to also check
+client names). The holdout sets are never run by the gate or used as cases.
 
 What this is
 ------------
@@ -370,6 +414,11 @@ Files
   improve/                     the improvement loop: python -m improve (v2.1)
   scorecards/                  saved scorecards, the baseline and history.jsonl (v2.1)
   tests/test_improve.py        tests for every improve command and the full loop
+  improve/mark.py, cases.py, case_gate.py   correction loop: mark, case store, gate and accept
+  correction_examples/         the synthetic example cases (never real ones)
+  tools/make_example_cases.py  builds the example cases (--check verifies them)
+  tools/scrub_check.py         scrub check for files about to be committed
+  tests/test_correction_loop.py, test_scrub_check.py   correction loop and scrub tests
 
 Install (Windows 11)
 --------------------
@@ -483,7 +532,7 @@ Run the tests
 -------------
   .venv\Scripts\python.exe -m pytest -q
 
-A pass is every test green. The last line reads "216 passed". The tests never
+A pass is every test green. The last line reads "237 passed". The tests never
 call a real model; they use recorded replies, a fake local Ollama server and a
 mocked Claude client, and need no API key.
 
