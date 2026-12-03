@@ -150,7 +150,7 @@ Quick start on a fresh Windows PC (by hand, without setup.ps1)
        py -m venv .venv
        .venv\Scripts\python.exe -m pip install -r requirements.txt
        .venv\Scripts\python.exe -m pytest -q
-     The last line should read "237 passed" (the tests need neither Ollama
+     The last line should read "264 passed" (the tests need neither Ollama
      nor an API key; the Claude API is mocked).
   4. Run a review on the seeded example:
        .venv\Scripts\python.exe -m submittal_review --input tests\fixtures\seeded --output out
@@ -260,6 +260,69 @@ built from the seeded fixtures by tools\make_example_cases.py), which every
 gate also runs. Before a commit run tools\scrub_check.py (set
 CSRA_SCRUB_TERMS to a private terms file outside the repo to also check
 client names). The holdout sets are never run by the gate or used as cases.
+
+Claude backend, spend guard and public benchmark
+------------------------------------------------
+Backends: the review commands (submittal_review, spec_review, python -m
+improve and the benchmark) take --backend and --model.
+  ollama (default)  the local model, gemma3:4b unless --model or model_name in
+                    review_config.json says otherwise. Nothing leaves the PC.
+  claude            Claude through the Anthropic API: --model claude-haiku-5-5,
+                    claude-sonnet-5-5 or claude-opus-5-5 (default claude_model
+                    in api_config.json).
+Both backends get the same prompts, rules and reply format, and code checks
+every reply the same way. The older --engine flag still works.
+  .venv\Scripts\python.exe -m submittal_review --input PKG --output out --backend claude --model claude-sonnet-5-5
+  .venv\Scripts\python.exe -m spec_review --input PKG --output out --backend claude --model claude-haiku-5-5
+The API key is read only from the ANTHROPIC_API_KEY environment variable and
+is never written to any file or log. If it is not set, the run stops and
+says how to set it. The Claude backend refuses a package that is not a
+frozen public or synthetic set unless --allow-cloud is given.
+
+Spend guard: api_config.json holds spend_cap_usd (30.00) and the ledger
+(benchmarks\public\spend_ledger.jsonl). Every call is priced from its usage
+at Anthropic's published prices (checked 2026-12-03, in engines.py) and
+written to the ledger. Before each call the guard adds that call's worst
+case to everything already spent; if the total could pass the cap, the call
+is not sent, and the run stops and names what did not run. Raise the cap in
+api_config.json to go on. The running total prints after each submittal.
+The v2 validation keeps its own $50 budget and ledger in validation\v2.
+
+Gate per backend: gate and accept keep one baseline per backend and model,
+so a prompt change must pass every saved case on the backend in use. The
+default backend keeps scorecards\baseline.json and <store>\_gate\baseline.json;
+any other keeps its own under scorecards\backends\<backend-model>\ and
+<store>\_gate\backends\<backend-model>\. A report made on one backend is
+never accepted for another.
+  .venv\Scripts\python.exe -m improve eval --accept --backend claude --model claude-sonnet-5-5
+  .venv\Scripts\python.exe -m improve gate --backend claude --model claude-sonnet-5-5
+  .venv\Scripts\python.exe -m improve accept --backend claude --model claude-sonnet-5-5
+
+Public benchmark (benchmarks\public\README.txt): 12 synthetic submittals,
+2 of them fully clean, 42 planted errors in 7 categories (tag mismatch, IO
+count mismatch, spare IO under 15 percent, index versus sheets, sequence
+step with no matching point, missing interlock, wrong sensor count) and 154
+clean look-alikes. Each submittal goes through both reviews with the same
+model. Public and synthetic material only (benchmarks\public\SOURCES.md).
+  .venv\Scripts\python.exe tools\make_public_bench.py --check
+  .venv\Scripts\python.exe tools\run_public_bench.py --backend ollama
+  .venv\Scripts\python.exe tools\run_public_bench.py --all
+  .venv\Scripts\python.exe tools\run_public_bench.py --score-only
+
+Scorecard (benchmarks\public\SCORECARD.md):
+  model               caught     wrong   wrong on clean   s/submittal   USD/submittal
+  gemma3:4b           30 of 42   69      20               134.5         0
+  claude-haiku-5-5    not run yet
+  claude-sonnet-5-5   not run yet
+  claude-opus-5-5     not run yet
+
+  gemma3:4b caught every tag, IO count, spare IO and index error (the code
+  rules find those and it confirmed them) but only 2 of 10 missing
+  interlocks, 2 of 4 sequence steps with no matching point and 4 of 6 wrong
+  sensor counts. All 69 wrong comments came from the spec review: 44 on
+  correct sequence paragraphs and 25 on correct look-alikes (reworded alarms,
+  DI or DO for BI or BO). The Claude rows are filled in by
+  toolsun_public_bench.py --all with ANTHROPIC_API_KEY set.
 
 What this is
 ------------
@@ -419,6 +482,12 @@ Files
   tools/make_example_cases.py  builds the example cases (--check verifies them)
   tools/scrub_check.py         scrub check for files about to be committed
   tests/test_correction_loop.py, test_scrub_check.py   correction loop and scrub tests
+  api_config.json              backend, Claude model, effort and the $30 spend cap
+  tools/bench_templates.py     public benchmark system templates
+  tools/make_public_bench.py   builds the public benchmark and answer key (--check verifies it)
+  tools/run_public_bench.py    runs and scores the public benchmark, writes SCORECARD.md
+  benchmarks/public/           the 12 submittals, answer key, results, scorecard and spend ledger
+  tests/test_backends.py, test_public_bench.py   backend, spend cap, per-backend gate and benchmark tests
 
 Install (Windows 11)
 --------------------
@@ -532,7 +601,7 @@ Run the tests
 -------------
   .venv\Scripts\python.exe -m pytest -q
 
-A pass is every test green. The last line reads "237 passed". The tests never
+A pass is every test green. The last line reads "264 passed". The tests never
 call a real model; they use recorded replies, a fake local Ollama server and a
 mocked Claude client, and need no API key.
 

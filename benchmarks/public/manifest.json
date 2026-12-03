@@ -1,0 +1,139 @@
+{
+  "benchmark": "public",
+  "generator_version": "1.0.0",
+  "answer_key_sha256": "8aae871b3fe25619c0c95a8b470e2feb2edc403d055268957107d9a465563039",
+  "submittals": {
+    "PB01_vav_cool": {
+      "files": {
+        "drawing_list.csv": "ec9a8307122d0558bf814a30edf4077d5fc1f0b2feac86f910f6559cbd079d27",
+        "drawings.pdf": "2be0efcc13b2ab3ae60e7c5c0c9eca696fa3b8f15057e3ce8df46b754b45754b",
+        "points.xlsx": "9a062493b0f4eea7ccec1617a6a501f4f04bde001e01022ad17576fda745371c",
+        "sequence.txt": "976354b689fa9cf847337f1c944634e66cd19e66040b337b4b9f3154ee5ec7da",
+        "spec.txt": "601789033cac1907c20330c8073b8dad2ae1374943bf574ccceff5494bb9bf41",
+        "submittal_points.csv": "2990a611dc76a188d176a8d417e5c3eb67ff1f9df6095dcaacfec520dc03942f",
+        "submittal_sequence.txt": "8bcb57cb4f5856d3c9fde9574103cde1f452e1b6fa4ed91b9a092e099d905763"
+      }
+    },
+    "PB02_pfp": {
+      "files": {
+        "drawing_list.csv": "358d901c147857354c2006dc879422e24e980b6e9a5f748764c8c31064321803",
+        "drawings.pdf": "4817e59a4f2f6df87d30bd175621fe81494d41b6e036e69d006c41774032ee1d",
+        "points.xlsx": "9aa3be3f9b174b39b0e9ab8d604de5d5c2b2df51383aa9d24f1196a80916c14c",
+        "sequence.txt": "9d4fcf2d30b1ef1896bcb2e566e45754457304cdb02ac5058f975c800d9e823a",
+        "spec.txt": "736a822f9e2b07217e5f8f93a569a1a438365de3496c8cfe67dd50e4ba9c5b4c",
+        "submittal_points.csv": "9ec1f92294211fdc514913562732205d3b405832dbb402b86dc7a34f78b83a03",
+        "submittal_sequence.txt": "f1ba75bddcd0b174971ac1d7cd8b26c55a40306dc28babbc8f6ebf9e28665933"
+      }
+    },
+    "PB03_sfp": {
+      "files": {
+        "drawing_list.csv": "8877c9621d8b26ddc316aa8a37b370d2e82d0ebf291e0731af64fdcae891ceb8",
+        "drawings.pdf": "2bf3b49055ed64893fb350dc24e865759b8a3dab0ebbaae6708f27cedda84d14",
+        "points.xlsx": "91bebcc7e14b754eeb29b3a2c29ad64e28cd1c0be2d2d6ce57b43c81724f681c",
+        "sequence.txt": "ce3cfa71bdf3b461a410214ab13be9efd202f412fa796101e141d63ecf64d17c",
+        "spec.txt": "d7ef9bc2d4732795b0020d9aa32e646ef3f9383d7731377f499650c92f5a8af1",
+        "submittal_points.csv": "c59b5948428cf6b9f79bb5fa6af32ff2fb6b42c1419b2469d27e65271f92f1bb",
+        "submittal_sequence.txt": "2f408b021a45492dec6097e591eecebc2ddeaf2e42c87b05a4a7878826a467cf"
+      }
+    },
+    "PB04_ddv": {
+      "files": {
+        "drawing_list.csv": "afa3babb160df28f213654348d1d9688894ff98f770b29cdad207fa98da5023b",
+        "drawings.pdf": "ea759d5225e6064666566eda6dcd7e6fbe0ceb5efa6bb17d1d98357dcf7507dc",
+        "points.xlsx": "1002c949ae2c82eee6f45e67de2e2d8ab416e16d4ddb0100b7b35c7d09360877",
+        "sequence.txt": "7997eb0deb7d5a695c7ca2d26bc3a786d730082e8b8ae1c072f3283f579dc77a",
+        "spec.txt": "92eb3e11deea56e5eb6fc60219c0633c6526d6fd9be9ce1177503f1bf67278b3",
+        "submittal_points.csv": "a0a34881c9bf1c1bf24ea72bcd1552430fba04234c7efcdd65171b4de0458cb5",
+        "submittal_sequence.txt": "d93ac69b49b60e4b1e65add7e10c409f43f8ceb342273c631a9b221f63932b9e"
+      }
+    },
+    "PB05_doas": {
+      "files": {
+        "drawing_list.csv": "33ac5ec9cdd7c96e4e1e485ba1d04bb1fefab406b48fbe2073273f3f877c18af",
+        "drawings.pdf": "26baa76f3c69efc468f83568e7ec9a3a53a750e8309dd762ee0b8563d5888e60",
+        "points.xlsx": "eaf68d35fff12f852324b1e4265abd3c1e113a53d7003e91c65f1a404a3c2348",
+        "sequence.txt": "2ac32c5bd659cd1d4fbfc3781234822d4a14c2e84d18e12790b007154c012a78",
+        "spec.txt": "5e1fd3841d10fb70a7e7ccd46764fe8444ce6f5aeaa0ee3358053cd01d3e6919",
+        "submittal_points.csv": "1d5c6fde5a2c7c6346480eae8f9fbbfaf5f756c4d0d0dae31ccc12583cba0936",
+        "submittal_sequence.txt": "83b2c02d87aa5f3da6ebd58b73d1d39cf86ac9269e7048868f9f2e06b98c12d1"
+      }
+    },
+    "PB06_cwp": {
+      "files": {
+        "drawing_list.csv": "67bb3f87c32752099f6854a191522869e88f1dcd1768a001f468b344c40b722b",
+        "drawings.pdf": "4576270de40b621e6d833843589a944309f0f6b0daf303f90ee65be28210b9c9",
+        "points.xlsx": "447247cc096340fab790754050fe06d12ae2e18584940e23d69521583aa6e4ae",
+        "sequence.txt": "80100172e1c37be4468035f4a4275ae04afd474c130af86e38270e2c8f4538a7",
+        "spec.txt": "4369a7faa8a2876b7748144d1398f6e00f00a438a875fae4c158ed478967543b",
+        "submittal_points.csv": "799ec03eee05a5aa841bb1072ae5a9dda4ff142a17d19466e3ef843556b2c2c8",
+        "submittal_sequence.txt": "304348a04d773bec464a94ef4c14788511e3b88fb67c2f765a5007e3aa255586"
+      }
+    },
+    "PB07_vav_cool": {
+      "files": {
+        "drawing_list.csv": "ff2d51eacabf89d0f3aae49737315082866fce4cfa11ac52e9501ff75432a1cc",
+        "drawings.pdf": "5c4aefbf04c31540028c0ede3c054bf8dd6c860434c37fdf36afb16da17acc19",
+        "points.xlsx": "d9d10b14b752626e2d93c50a11da4011489cc12b8c6245d4b15ae09c6e3a96fb",
+        "sequence.txt": "dc5571fde94817dc8af94c65c747f7148fcbff20b578584d9d2edfb4aa254693",
+        "spec.txt": "44c975bf3b6184cb5dd8aef644dd19486e4b117edfc154816f056f4e2fb25d13",
+        "submittal_points.csv": "d1fd0f48e789f802086f42bf4b61024816a96147eecf929334e06588ec5b8109",
+        "submittal_sequence.txt": "92696e19455c2c1ea140d8c87d4204e561babbbd063ae7fdc1de9579be07554a"
+      }
+    },
+    "PB08_pfp": {
+      "files": {
+        "drawing_list.csv": "aa944a4ce2673bcb1442e672d3e75a5a6a9d10eaeedc8107ff2a94b7bb3eb689",
+        "drawings.pdf": "0127a52d12ba62386de4d0c8603d464995f8417c24f5cbff4274a7c17f0962d6",
+        "points.xlsx": "bbfacd4c484dbd981a3232b14e878bd05e20f2600884a39b7abe984ba50a8a4f",
+        "sequence.txt": "4841640193537687298ae7e60b6b1dbe22777743afb7b6399175833503becfa2",
+        "spec.txt": "0289a4c9532c5e46f268786b681d2a3bc5e7f315f6af6f99ef035b73bcc777b9",
+        "submittal_points.csv": "0f90b83d7fbe52cef19f0ca50c915c0bbd98565c85877a2cd57e550adcec60eb",
+        "submittal_sequence.txt": "8a4b5077fbc34be87319339836e7813bf931066451b75245fff491b23d572010"
+      }
+    },
+    "PB09_sfp": {
+      "files": {
+        "drawing_list.csv": "8c3337a33bbd3f9176651ddfde3c89672ef24ff18d3ffff5e88e38d93ea5f53c",
+        "drawings.pdf": "ff91677ede2e485b334a4940fa3f54396639d23a4ce5a1f8473b311e01216d30",
+        "points.xlsx": "8f6bd562d34e0f9e6745f44351e39ef60a0315bf333ccd48ad5a4263423fdecd",
+        "sequence.txt": "b7cf8686796607ad1568b23a02ab1d5b9c259ec4b41f6583316cd0e6a7f1ef80",
+        "spec.txt": "22fbee5c085ed898913273913c0ff1a65579bdba0fb58fafbabf0a9ef0c7ba6c",
+        "submittal_points.csv": "723b15cf95dc362bfaf27bc7725847da5d9ec3174ba846ab93c76476bfb01acf",
+        "submittal_sequence.txt": "c2aea088292c90b8f22eb9eec7d1e49bccc0bd02c5349d2b9c463f059a65c46f"
+      }
+    },
+    "PB10_ddv": {
+      "files": {
+        "drawing_list.csv": "1f714a5f458b6f27be6293c179b16d5b63fc0863aa8616f468fe7a5f0fb29fde",
+        "drawings.pdf": "65b6964530040a4e48e3964aea5d37801c1a854cfee14d3ad08428740464783a",
+        "points.xlsx": "172cd76681198ce0fba0e2f16eee1be2322294362ddcce5b47b5060151fe6b0f",
+        "sequence.txt": "d4873c6e1f26f1dc69018c19774e19c22db48d5e85456423cd7a50ccbb04c4aa",
+        "spec.txt": "70c16bba04285d3f54148b11e8a9285780a2f436edbd376793a5631b2295a03a",
+        "submittal_points.csv": "34111055bdd097900b3d0998023b6feea7fac3262959a898fd3bcc3b20b871fc",
+        "submittal_sequence.txt": "ccb21604e1c7783d29a5f03133799276655ac19d5f58068f71a03ae92765c108"
+      }
+    },
+    "PB11_doas": {
+      "files": {
+        "drawing_list.csv": "ea6d69f65e0b3d517e2058cfe573c8efeb9b7f52247228c0b0bb0ec3f9435c64",
+        "drawings.pdf": "b604ff97a2acb10a432dbdbfcf08ac424efe788b45081fc76a09d3c3061b2747",
+        "points.xlsx": "05047af770e8873c2d77774bc6285a01887abdd121e884286d71966347e0a0a8",
+        "sequence.txt": "7e3d90c2477b7113176365a5b42fb3a78bf2193043f88ccdb589c816c528ce79",
+        "spec.txt": "96af09ba745569fc4578cff6ffb0be9d02a8e984bfcea7777b8cc49da4c53647",
+        "submittal_points.csv": "5ed6c144120f156f49b9e69b46d45e3725926d45f57ef287cffbe6065c0b03c0",
+        "submittal_sequence.txt": "c1024430fed06b9b72ae3b34ad1da57af3d3b375c89b9c29127d668c8f3ed76f"
+      }
+    },
+    "PB12_cwp": {
+      "files": {
+        "drawing_list.csv": "c7fea8c6a93736adbad1f95d59afa30e429cc6abd71577131f6e0bb493453a3a",
+        "drawings.pdf": "0aa378740ee9364e0e635e8fb31c98d46de8f9bb44bc4ba596fea4480dc6172e",
+        "points.xlsx": "9d393c5b848d927b9ee30b1d2b02680dc823ebb6b2f947c0e508a95d1db71231",
+        "sequence.txt": "16b759fd0115e220c2331025e1d9b0a77e8ede0cdc398d150e201ec47141dae5",
+        "spec.txt": "b57a9e75ade7a58d0fd9ecca39f8e765a59a41a50df696a0fde41e38db6552c6",
+        "submittal_points.csv": "55615f2fa932619ae2a3d397c53ebe75351b006e236972a05bb7d4ae9dcdea64",
+        "submittal_sequence.txt": "a995c82428e0091884a721789160b8d87279a894c038118d19bcca85bfe6928c"
+      }
+    }
+  }
+}

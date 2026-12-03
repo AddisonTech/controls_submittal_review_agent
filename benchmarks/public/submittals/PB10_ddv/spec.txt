@@ -1,0 +1,35 @@
+SPECIFICATION EXCERPT (synthetic test document, case PB10)
+SECTION 23 09 93 SEQUENCES OF OPERATION FOR HVAC CONTROLS
+SYSTEM: Dual-Duct VAV Terminal Unit DDV-10
+
+PART 1 GENERAL
+1.1 Provide a points schedule in tabular form for each HVAC system, with each row representing a hardware point, network point or configuration point.
+1.2 Alarm generation is the monitoring of a value, comparison of the value to alarm conditions and the creation of an alarm when the conditions set for the alarm are met.
+1.3 Values in this section are stated in inch-pound units. A submittal may state values in SI units when they convert to the specified value.
+1.4 The sequences below are the minimum required behavior. Do not change a specified value without approval.
+
+PART 3 EXECUTION, SEQUENCE OF OPERATION
+SECTION: 3.1 | Zone Temperature
+3.1.1 Occupied zone setpoints shall be 70 °F heating and 76 °F cooling; unoccupied setpoints shall be 60 °F heating and 85 °F cooling.
+
+SECTION: 3.2 | Deck Dampers
+3.2.1 The cold deck damper shall modulate from the minimum of 300 cfm to its maximum of 1300 cfm as the cooling loop rises from 0 to 100 percent.
+3.2.2 The hot deck damper shall modulate from the minimum of 300 cfm to its maximum of 800 cfm as the heating loop rises from 0 to 100 percent.
+3.2.3 The cold deck damper and the hot deck damper shall not both be above their minimum positions at the same time.
+3.2.4 Both deck dampers shall close to their minimum positions when the air handler supply fan is proven off.
+
+SECTION: 3.3 | Discharge Air
+3.3.1 The discharge air temperature shall be the average of the two discharge air temperature sensors DDV-10-DAT1 and DDV-10-DAT2.
+
+SECTION: 3.4 | Alarms
+3.4.1 If total airflow stays below 70 percent of setpoint for 5 minutes while the air handler runs, a Level 3 low airflow alarm shall be set.
+
+POINTS SCHEDULE: DDV-10
+point_name | description | io_type | units | range | alarm
+DDV-10-ZT | Zone temperature | AI | degF | 40 to 100 | -
+DDV-10-CFLOW | Cold deck airflow | AI | cfm | 0 to 2000 | Level 3: below 70 percent of setpoint for 5 min
+DDV-10-HFLOW | Hot deck airflow | AI | cfm | 0 to 2000 | -
+DDV-10-CDMP | Cold deck damper command | AO | % | 0 to 100 | -
+DDV-10-HDMP | Hot deck damper command | AO | % | 0 to 100 | -
+DDV-10-DAT1 | Discharge air temperature 1 | AI | degF | 30 to 130 | -
+DDV-10-DAT2 | Discharge air temperature 2 | AI | degF | 30 to 130 | -

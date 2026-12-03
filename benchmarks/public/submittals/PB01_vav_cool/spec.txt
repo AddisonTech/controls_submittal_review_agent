@@ -1,0 +1,37 @@
+SPECIFICATION EXCERPT (synthetic test document, case PB01)
+SECTION 23 09 93 SEQUENCES OF OPERATION FOR HVAC CONTROLS
+SYSTEM: Cooling-Only VAV Terminal Unit VAV-1
+
+PART 1 GENERAL
+1.1 Provide a points schedule in tabular form for each HVAC system, with each row representing a hardware point, network point or configuration point.
+1.2 Alarm generation is the monitoring of a value, comparison of the value to alarm conditions and the creation of an alarm when the conditions set for the alarm are met.
+1.3 Values in this section are stated in inch-pound units. A submittal may state values in SI units when they convert to the specified value.
+1.4 The sequences below are the minimum required behavior. Do not change a specified value without approval.
+
+PART 3 EXECUTION, SEQUENCE OF OPERATION
+SECTION: 3.1 | Zone Temperature
+3.1.1 Occupied zone setpoints shall be 70 °F heating and 75 °F cooling; unoccupied setpoints shall be 60 °F heating and 85 °F cooling.
+3.1.2 The zone temperature shall be the average of the three zone temperature sensors VAV-1-ZT1, VAV-1-ZT2 and VAV-1-ZT3.
+
+SECTION: 3.2 | Airflow Control
+3.2.1 The damper shall modulate to hold the airflow setpoint, which shall range from a minimum of 150 cfm to a maximum of 900 cfm.
+3.2.2 As the cooling loop rises from 0 to 100 percent, the airflow setpoint shall rise from the minimum to the maximum.
+3.2.3 The damper shall hold its minimum position until the air handler supply fan is proven on.
+
+SECTION: 3.3 | Occupancy and Ventilation
+3.3.1 When the occupancy sensor shows the zone vacant for 15 minutes in the Occupied mode, the zone shall go to Occupied Standby and both setpoints shall move out by 2 °F.
+3.3.2 If the zone carbon dioxide level rises above 1000 ppm, the minimum airflow setpoint shall rise toward the maximum until the level falls.
+
+SECTION: 3.4 | Alarms
+3.4.1 If the airflow stays below 70 percent of setpoint for 5 minutes while the air handler runs, a Level 3 low airflow alarm shall be set.
+
+POINTS SCHEDULE: VAV-1
+point_name | description | io_type | units | range | alarm
+VAV-1-ZT1 | Zone temperature 1 | AI | degF | 40 to 100 | -
+VAV-1-ZT2 | Zone temperature 2 | AI | degF | 40 to 100 | -
+VAV-1-ZT3 | Zone temperature 3 | AI | degF | 40 to 100 | -
+VAV-1-DAT | Discharge air temperature | AI | degF | 30 to 130 | -
+VAV-1-FLOW | Primary airflow | AI | cfm | 0 to 2000 | Level 3: below 70 percent of setpoint for 5 min
+VAV-1-DMP | Damper command | AO | % | 0 to 100 | -
+VAV-1-OCC | Occupancy sensor | BI | - | Vacant/Occupied | -
+VAV-1-CO2 | Zone carbon dioxide | AI | ppm | 0 to 2000 | -

@@ -1,0 +1,5 @@
+SEQ: DDC-PFP8 controls PFP-8-ZT to the occupied and unoccupied setpoints
+SEQ: DDC-PFP8 modulates PFP-8-DMP to hold PFP-8-FLOW at the primary airflow setpoint
+SEQ: DDC-PFP8 starts PFP-8-FAN-C on heating demand and proves it with PFP-8-FAN-S
+SEQ: DDC-PFP8 modulates PFP-8-HWV and limits PFP-8-DAT in heating
+SEQ: DDC-PFP8 reads AHU-8-OCC-MODE from the BAS network

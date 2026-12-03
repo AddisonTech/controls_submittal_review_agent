@@ -1,0 +1,6 @@
+SEQ: DDC-PFP2 controls PFP-2-ZT to the occupied and unoccupied setpoints
+SEQ: DDC-PFP2 modulates PFP-2-DMP to hold PFP-2-FLOW at the primary airflow setpoint
+SEQ: DDC-PFP2 starts PFP-2-FAN-C on heating demand and proves it with PFP-2-FAN-S
+SEQ: DDC-PFP2 modulates PFP-2-HWV and limits PFP-2-DAT in heating
+SEQ: DDC-PFP2 closes PFP-2-ISO-V when the parallel fan fails
+SEQ: DDC-PFP2 reads AHU-2-OCC-MODE from the BAS network

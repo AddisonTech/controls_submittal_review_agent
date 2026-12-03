@@ -1,0 +1,4 @@
+SEQ: DDC-DDV10 controls DDV-10-ZT to the occupied and unoccupied setpoints
+SEQ: DDC-DDV10 modulates DDV-10-CDMP on DDV-10-CFLOW and DDV-10-HDMP on DDV-10-HFLOW
+SEQ: DDC-DDV10 averages DDV-10-DAT1 and DDV-10-DAT2 for discharge air temperature
+SEQ: DDC-DDV10 reads AHU-10-SF-STS from the BAS network to close both deck dampers

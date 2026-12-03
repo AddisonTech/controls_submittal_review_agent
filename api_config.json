@@ -1,0 +1,8 @@
+{
+  "backend": "ollama",
+  "claude_model": "claude-sonnet-5-5",
+  "claude_effort": "medium",
+  "claude_max_tokens": 8000,
+  "spend_cap_usd": 30.0,
+  "spend_ledger": "benchmarks/public/spend_ledger.jsonl"
+}

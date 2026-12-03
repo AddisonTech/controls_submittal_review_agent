@@ -41,3 +41,6 @@ csra_cases/
 case_store/
 _gate/
 marks_run_*.json
+
+# Public benchmark run folders (full prompts and replies)
+benchmarks/public/runs/

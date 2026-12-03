@@ -1,0 +1,19 @@
+CONTRACTOR SUBMITTAL: SEQUENCE OF OPERATION (synthetic test document, case PB12)
+SUBMITTAL FOR: SECTION 23 09 93, Condenser Water System CWS-12
+Paragraph numbers follow the specification. Paragraphs with a letter suffix are contractor additions.
+
+SECTION: 3.1 | Condenser Water Pumps
+3.1.1 Each condenser water pump starts when its chiller is enabled; the chiller waits for the pump to prove on.
+
+SECTION: 3.2 | Cooling Tower Fans
+3.2.1 Tower fan speed is modulated to hold the condenser water supply temperature at 83 °F.
+3.2.1a Tower fans stage on in turn; the second fan starts when the first has run at full speed for 10 minutes.
+3.2.2 Tower fans are locked out until a condenser water pump proves on.
+3.2.3 Each tower fan vibration switch stops its fan through a hardwired interlock and the BAS sets a Level 2 alarm.
+
+SECTION: 3.3 | Bypass and Basin
+3.3.1 The tower bypass valve modulates so the condenser water supply temperature stays at or above 68 °F.
+3.3.2 The basin heater runs below 42 °F basin temperature and is locked out while the basin low level switch is in alarm.
+
+SECTION: 3.4 | Alarms
+3.4.1 A Level 3 alarm is set when the condenser water supply temperature stays above 92 °F for 10 minutes.

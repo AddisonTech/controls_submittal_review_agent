@@ -1,0 +1,10 @@
+point_name,description,ddc_hardware_id,io_type,units,range,settings,alarm,device_tag
+SFP-3-ZT1,Zone temperature 1,DDC-SFP3,AI,degC,4.4 to 37.8,,,TS-3-Z1
+SFP-3-ZT2,Zone temperature 2,DDC-SFP3,AI,degC,4.4 to 37.8,,,TS-3-Z2
+SFP-3-ZT3,Zone temperature 3,DDC-SFP3,AI,degC,4.4 to 37.8,,,TS-3-Z3
+SFP-3-DAT,Discharge air temperature,DDC-SFP3,AI,degC,-1.1 to 54.4,,,TT-3-DA
+SFP-3-FLOW,Primary airflow,DDC-SFP3,AI,L/s,0 to 944,,,FS-3-AF
+SFP-3-DMP,Primary damper command,DDC-SFP3,AO,%,0 to 100,,,DA-3-PA
+SFP-3-FAN-C,Series fan start/stop,DDC-SFP3,BO,-,Off/On,,,M-3-FAN
+SFP-3-FAN-S,Series fan status,DDC-SFP3,BI,-,Off/On,,Level 2: status differs from command for 15 s,CS-3-FAN
+SFP-3-HWV,Heating valve command,DDC-SFP3,AO,%,0 to 100,,,VLV-3-HW

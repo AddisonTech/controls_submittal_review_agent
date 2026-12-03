@@ -644,16 +644,17 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(prog="spec_review", description=f"Controls Submittal Review Agent v{VERSION}: spec compliance review")
     ap.add_argument("--input", required=True, help=f"package folder with {', '.join(INPUT_FILES)}")
     ap.add_argument("--output", required=True, help="output folder; each run gets its own subfolder")
-    ap.add_argument("--engine", choices=en.ENGINE_CHOICES, default=en.DEFAULT_ENGINE, help="review engine (default gemma3:4b, local)")
-    ap.add_argument("--allow-cloud", action="store_true", help="let a Claude engine send a package that is not a frozen test set")
+    en.add_backend_args(ap)
+    ap.add_argument("--engine", choices=en.ENGINE_CHOICES, default=en.DEFAULT_ENGINE,
+                    help="older form of --backend/--model: gemma3:4b (default), claude-haiku or claude-sonnet")
+    ap.add_argument("--allow-cloud", action="store_true", help="let the Claude backend send a package that is not a frozen test set")
     ap.add_argument("--ollama-url", default=sr.DEFAULT_OLLAMA_URL)
     ap.add_argument("--config", default=str(sr.DEFAULT_CONFIG))
     args = ap.parse_args(argv)
     try:
         refuse_holdout(Path(args.input), "spec_review")
         cfg = sr.load_config(Path(args.config))
-        en.check_cloud_allowed(args.engine, Path(args.input), args.allow_cloud)
-        engine = en.make_engine(args.engine, cfg, args.ollama_url, run_label="spec_review_cli")
+        engine = en.engine_from_args(args, cfg, Path(args.input), run_label="spec_review_cli")
         engine.preflight()
         result = run_spec_review(Path(args.input), Path(args.output), engine, cfg)
     except HoldoutRefused as exc:
@@ -667,6 +668,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 130
     if result.get("cost_usd"):
         print(f"[cost] ${result['cost_usd']:.4f} for this package")
+    if en.spend_line(engine):
+        print(en.spend_line(engine))
     print(f"Done. Open {Path(result['run_dir']) / 'review_report.txt'}")
     return 0
 

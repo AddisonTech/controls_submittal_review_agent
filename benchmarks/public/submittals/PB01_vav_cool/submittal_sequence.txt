@@ -1,0 +1,19 @@
+CONTRACTOR SUBMITTAL: SEQUENCE OF OPERATION (synthetic test document, case PB01)
+SUBMITTAL FOR: SECTION 23 09 93, Cooling-Only VAV Terminal Unit VAV-1
+Paragraph numbers follow the specification. Paragraphs with a letter suffix are contractor additions.
+
+SECTION: 3.1 | Zone Temperature
+3.1.1 Occupied setpoints are 70 °F heating and 75 °F cooling. Unoccupied setpoints are 60 °F heating and 85 °F cooling.
+3.1.2 Zone temperature is the average of the three zone sensors VAV-1-ZT1, VAV-1-ZT2 and VAV-1-ZT3.
+
+SECTION: 3.2 | Airflow Control
+3.2.1 The damper modulates to hold the airflow setpoint between 150 cfm minimum and 900 cfm maximum.
+3.2.2 The airflow setpoint goes from minimum to maximum as the cooling loop goes from 0 to 100 percent.
+3.2.2a The airflow setpoint changes at no more than 10 percent of the maximum per minute.
+
+SECTION: 3.3 | Occupancy and Ventilation
+3.3.1 After 15 minutes with no occupancy in the Occupied mode, the zone goes to Occupied Standby and each setpoint moves out by 2 °F.
+3.3.2 Above 1000 ppm of carbon dioxide, the minimum airflow setpoint is raised toward the maximum until the level drops.
+
+SECTION: 3.4 | Alarms
+3.4.1 A Level 3 low airflow alarm is set when airflow is under 70 percent of setpoint for 5 minutes with the air handler running.

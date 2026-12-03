@@ -1,0 +1,4 @@
+SEQ: DDC-DDV4 controls DDV-4-ZT to the occupied and unoccupied setpoints
+SEQ: DDC-DDV4 modulates DDV-4-CDMP on DDV-4-CFLOW and DDV-4-HDMP on DDV-4-HFLOW
+SEQ: DDC-DDV4 averages DDV-4-DAT1 and DDV-4-DAT2 for discharge air temperature
+SEQ: DDC-DDV4 reads AHU-4-SF-STS from the BAS network to close both deck dampers

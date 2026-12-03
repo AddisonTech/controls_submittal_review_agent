@@ -1,0 +1,7 @@
+SEQ: DDC-DOAS11 opens the outdoor air damper and waits for DOAS-11-OAD-ES before starting DOAS-11-SF-C
+SEQ: DDC-DOAS11 proves DOAS-11-SF-S, then starts DOAS-11-EF-C and proves DOAS-11-EF-S
+SEQ: DDC-DOAS11 runs DOAS-11-ERW-C while DOAS-11-EF-S is proven on
+SEQ: DDC-DOAS11 uses the lower of DOAS-11-OAT1 and DOAS-11-OAT2 and modulates DOAS-11-CCV and DOAS-11-HCV to hold DOAS-11-SAT
+SEQ: DDC-DOAS11 alarms on DOAS-11-SD and DOAS-11-FZ
+SEQ: DDC-DOAS11 slows the wheel through DOAS-11-ERW-SPD for frost protection
+SEQ: DDC-DOAS11 reads BLDG-11-OCC-MODE from the BAS network

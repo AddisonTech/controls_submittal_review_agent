@@ -1,0 +1,8 @@
+device_tag,description,ddc_hardware_id,sheet,connected_points
+TS-8-Z,"Zone temperature sensor, zone temperature",DDC-PFP8,M-302,PFP-8-ZT
+TT-8-DA,"Temperature sensor, discharge air temperature",DDC-PFP8,M-302,PFP-8-DAT
+FS-8-AF,"Airflow sensor, primary airflow",DDC-PFP8,M-302,PFP-8-FLOW
+DA-8-PA,"Damper actuator, primary damper command",DDC-PFP8,M-302,PFP-8-DMP
+M-8-FAN,"Fan motor, parallel fan start/stop",DDC-PFP8,M-302,PFP-8-FAN-C
+CS-8-FAN,"Current switch, parallel fan status",DDC-PFP8,M-302,PFP-8-FAN-S
+VLV-8-HW,"Control valve actuator, heating valve command",DDC-PFP8,M-302,PFP-8-HWV

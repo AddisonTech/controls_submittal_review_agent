@@ -1,0 +1,7 @@
+SEQ: DDC-CWS6B starts CWS-6-CWP1-C and CWS-6-CWP2-C with their chillers and proves CWS-6-CWP1-S and CWS-6-CWP2-S
+SEQ: DDC-CWS6A modulates CWS-6-CT1-FAN-SPD and CWS-6-CT2-FAN-SPD to hold CWS-6-CWS-T
+SEQ: DDC-CWS6A starts CWS-6-CT1-FAN-C and CWS-6-CT2-FAN-C only with a pump proven on and proves CWS-6-CT1-FAN-S and CWS-6-CT2-FAN-S
+SEQ: DDC-CWS6A alarms on CWS-6-CT1-VIB and CWS-6-CT2-VIB
+SEQ: DDC-CWS6B modulates CWS-6-BYP-V to keep CWS-6-CWS-T above the minimum and monitors CWS-6-CWR-T
+SEQ: DDC-CWS6A runs CWS-6-HTR-C on CWS-6-BASIN-T and locks it out on CWS-6-BASIN-LVL
+SEQ: DDC-CWS6B reads CHW-6-CH1-ENABLE from the BAS network

@@ -1,0 +1,14 @@
+point_name,description,ddc_hardware_id,io_type,units,range,settings,alarm,device_tag
+DOAS-11-OAT1,Outdoor air temperature 1,DDC-DOAS11,AI,°F,-40-130,,,TT-11-OA1
+DOAS-11-OAT2,Outdoor air temperature 2,DDC-DOAS11,AI,°F,-40-130,,,TT-11-OA2
+DOAS-11-SAT,Supply air temperature,DDC-DOAS11,AI,°F,30-130,,Level 3: 5 °F from setpoint for 15 min,TT-11-SA
+DOAS-11-SF-C,Supply fan start/stop,DDC-DOAS11,DO,-,Off/On,,,VFD-11-SF
+DOAS-11-SF-S,Supply fan status,DDC-DOAS11,DI,-,Off/On,,Level 2: status differs from command for 15 s,CS-11-FS
+DOAS-11-EF-C,Exhaust fan start/stop,DDC-DOAS11,DO,-,Off/On,,,VFD-11-EF
+DOAS-11-EF-S,Exhaust fan status,DDC-DOAS11,DI,-,Off/On,,Level 2: status differs from command for 15 s,CS-11-EF
+DOAS-11-ERW-C,Energy recovery wheel start/stop,DDC-DOAS11,DO,-,Off/On,,,WM-11-ERW
+DOAS-11-OAD-ES,Outdoor air damper end switch,DDC-DOAS11,DI,-,Closed/Open,,,ES-11-OAD
+DOAS-11-CCV,Cooling valve command,DDC-DOAS11,AO,%,0-100,,,VLV-11-CC
+DOAS-11-HCV,Heating valve command,DDC-DOAS11,AO,%,0-100,,,VLV-11-HC
+DOAS-11-SD,Duct smoke detector,DDC-DOAS11,DI,-,Normal/Alarm,,Level 1: on trip,SD-11-SA
+DOAS-11-FZ,Low limit thermostat,DDC-DOAS11,DI,-,Normal/Trip,,Level 2: on trip,FZ-11-HC

@@ -1,0 +1,8 @@
+point_name,description,ddc_hardware_id,io_type,units,range,settings,alarm,device_tag
+VAV-1-ZT1,Zone temperature 1,DDC-VAV1,AI,degF,40 to 100,,,TS-1-Z1
+VAV-1-ZT2,Zone temperature 2,DDC-VAV1,AI,degF,40 to 100,,,TS-1-Z2
+VAV-1-DAT,Discharge air temperature,DDC-VAV1,AI,degF,30 to 130,,,TT-1-DA
+VAV-1-FLOW,Primary airflow,DDC-VAV1,AI,cfm,0 to 2000,,Level 3: below 70 percent of setpoint for 5 min,FS-1-AF
+VAV-1-DMP,Damper command,DDC-VAV1,AO,%,0 to 100,,,DA-1-VAV
+VAV-1-OCC,Occupancy sensor,DDC-VAV1,BI,-,Vacant/Occupied,,,OS-1-Z
+VAV-1-CO2,Zone carbon dioxide,DDC-VAV1,AI,ppm,0 to 2000,,,CO2-1-Z

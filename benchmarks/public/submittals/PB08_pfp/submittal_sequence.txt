@@ -1,0 +1,18 @@
+CONTRACTOR SUBMITTAL: SEQUENCE OF OPERATION (synthetic test document, case PB08)
+SUBMITTAL FOR: SECTION 23 09 93, Parallel Fan-Powered Terminal Unit PFP-8
+Paragraph numbers follow the specification. Paragraphs with a letter suffix are contractor additions.
+
+SECTION: 3.1 | Zone Temperature
+3.1.1 Occupied setpoints are 71 °F heating and 74 °F cooling; unoccupied setpoints are 60 °F heating and 85 °F cooling.
+
+SECTION: 3.2 | Primary Airflow
+3.2.1 The primary damper holds an airflow setpoint that rises with the cooling loop from 250 cfm to 1400 cfm.
+3.2.2 During heating the primary airflow setpoint is held at minimum.
+
+SECTION: 3.3 | Parallel Fan and Heating
+3.3.1 The parallel fan starts above 10 percent heating loop and stops when the heating loop reaches 0 percent.
+3.3.1a The parallel fan has a 3 minute minimum run time.
+3.3.3 Discharge air temperature is limited to 95 °F while heating.
+
+SECTION: 3.4 | Alarms
+3.4.1 A fan status that differs from its command for 15 seconds sets a Level 2 fan failure alarm and closes the heating valve.

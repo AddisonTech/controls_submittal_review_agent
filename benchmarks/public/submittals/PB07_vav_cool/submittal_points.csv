@@ -1,0 +1,9 @@
+point_name,description,ddc_hardware_id,io_type,units,range,settings,alarm,device_tag
+VAV-7-ZT1,Zone temperature 1,DDC-VAV7,AI,degC,4.4 to 37.8,,,TS-7-Z1
+VAV-7-ZT2,Zone temperature 2,DDC-VAV7,AI,degC,4.4 to 37.8,,,TS-7-Z2
+VAV-7-ZT3,Zone temperature 3,DDC-VAV7,AI,degC,4.4 to 37.8,,,TS-7-Z3
+VAV-7-DAT,Discharge air temperature,DDC-VAV7,AI,degC,-1.1 to 54.4,,,TT-7-DA
+VAV-7-FLOW,Primary airflow,DDC-VAV7,AI,L/s,0 to 944,,"L3 low alarm under 70% of setpoint, 5 min delay",FS-7-AF
+VAV-7-DMP,Damper command,DDC-VAV7,AO,%,0 to 100,,,DA-7-VAV
+VAV-7-OCC,Occupancy sensor,DDC-VAV7,BI,-,Vacant/Occupied,,,OS-7-Z
+VAV-7-CO2,Zone carbon dioxide,DDC-VAV7,AI,ppm,0 to 2000,,,CO2-7-Z

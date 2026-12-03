@@ -1,0 +1,7 @@
+SEQ: DDC-DOAS5 opens the outdoor air damper and waits for DOAS-5-OAD-ES before starting DOAS-5-SF-C
+SEQ: DDC-DOAS5 proves DOAS-5-SF-S, then starts DOAS-5-EF-C and proves DOAS-5-EF-S
+SEQ: DDC-DOAS5 runs DOAS-5-ERW-C while DOAS-5-EF-S is proven on
+SEQ: DDC-DOAS5 uses the lower of DOAS-5-OAT1 and DOAS-5-OAT2 and modulates DOAS-5-CCV and DOAS-5-HCV to hold DOAS-5-SAT
+SEQ: DDC-DOAS5 alarms on DOAS-5-SD and DOAS-5-FZ
+SEQ: DDC-DOAS5 slows the wheel through DOAS-5-ERW-SPD for frost protection
+SEQ: DDC-DOAS5 reads BLDG-5-OCC-MODE from the BAS network

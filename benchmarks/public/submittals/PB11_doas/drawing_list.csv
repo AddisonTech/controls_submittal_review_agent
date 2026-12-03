@@ -1,0 +1,15 @@
+device_tag,description,ddc_hardware_id,sheet,connected_points
+TT-11-OA1,"Temperature sensor, outdoor air temperature 1",DDC-DOAS11,M-305,DOAS-11-OAT1
+TT-11-OA2,"Temperature sensor, outdoor air temperature 2",DDC-DOAS11,M-305,DOAS-11-OAT2
+TT-11-SA,"Temperature sensor, supply air temperature",DDC-DOAS11,M-305,DOAS-11-SAT
+VFD-11-SF,"Variable frequency drive, supply fan start/stop",DDC-DOAS11,M-305,DOAS-11-SF-C
+CS-11-SF,"Current switch, supply fan status",DDC-DOAS11,M-305,DOAS-11-SF-S
+VFD-11-EF,"Variable frequency drive, exhaust fan start/stop",DDC-DOAS11,M-305,DOAS-11-EF-C
+CS-11-EF,"Current switch, exhaust fan status",DDC-DOAS11,M-305,DOAS-11-EF-S
+WM-11-ERW,"Wheel motor, energy recovery wheel start/stop",DDC-DOAS11,M-305,DOAS-11-ERW-C
+ES-11-OAD,"End switch, outdoor air damper end switch",DDC-DOAS11,M-305,DOAS-11-OAD-ES
+VLV-11-CC,"Control valve actuator, cooling valve command",DDC-DOAS11,M-305,DOAS-11-CCV
+VLV-11-HC,"Control valve actuator, heating valve command",DDC-DOAS11,M-305,DOAS-11-HCV
+SD-11-SA,"Duct smoke detector, duct smoke detector",DDC-DOAS11,M-305,DOAS-11-SD
+FZ-11-HC,"Low limit thermostat, low limit thermostat",DDC-DOAS11,M-305,DOAS-11-FZ
+DPG-11-FLT,"Filter differential pressure gauge, local",-,M-305,"none (local gauge, no BAS connection)"

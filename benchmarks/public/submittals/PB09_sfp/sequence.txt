@@ -1,0 +1,6 @@
+SEQ: DDC-SFP9 averages SFP-9-ZT1, SFP-9-ZT2 and SFP-9-ZT3 for zone control
+SEQ: DDC-SFP9 starts SFP-9-FAN-C and proves SFP-9-FAN-S before opening SFP-9-DMP
+SEQ: DDC-SFP9 holds SFP-9-FLOW at the primary airflow setpoint
+SEQ: DDC-SFP9 modulates SFP-9-HWV and limits SFP-9-DAT in heating
+SEQ: DDC-SFP9 resets the fan speed through SFP-9-FAN-SPD at balancing
+SEQ: DDC-SFP9 reads AHU-9-SF-STS from the BAS network

@@ -1605,10 +1605,11 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap.add_argument("--ollama-url", default=DEFAULT_OLLAMA_URL, help="local Ollama address (localhost only)")
     ap.add_argument("--responses", default=str(DEFAULT_RESPONSES), help="recorded replies for --classifier recorded")
     ap.add_argument("--config", default=str(DEFAULT_CONFIG), help="thresholds and limits (P1-C3)")
+    en.add_backend_args(ap)
     ap.add_argument("--engine", choices=en.ENGINE_CHOICES, default=en.DEFAULT_ENGINE,
-                    help="N7 engine: gemma3:4b (default, the local Ollama model in the config), claude-haiku or claude-sonnet")
+                    help="older form of --backend/--model: gemma3:4b (default), claude-haiku or claude-sonnet")
     ap.add_argument("--allow-cloud", action="store_true",
-                    help="let a Claude engine send a package that is not a frozen synthetic test set")
+                    help="let the Claude backend send a package that is not a frozen synthetic or public test set")
     args = ap.parse_args(argv)
     try:
         config_path = Path(args.config)
@@ -1618,13 +1619,13 @@ def main(argv: Optional[list[str]] = None) -> int:
               f"cable over {config.cable_length_tolerance_pct:g} percent, sha256 {config_sha[:12]}")
         if args.classifier == "recorded":
             client = RecordedResponseClient(Path(args.responses))
-        elif args.engine == en.DEFAULT_ENGINE:
-            client = OllamaClient(config, args.ollama_url)
         else:
-            en.check_cloud_allowed(args.engine, Path(args.input), args.allow_cloud)
-            client = en.make_engine(args.engine, config, args.ollama_url, run_label="submittal_review_cli")
+            client = en.engine_from_args(args, config, Path(args.input), run_label="submittal_review_cli")
         result = run_review(Path(args.input), Path(args.output), client, config, str(config_path.resolve()), config_sha)
-    except (ModelUnavailableError, SizeLimitError, ValueError, FileNotFoundError, en.BudgetExceeded) as exc:
+        if en.spend_line(client):
+            print(en.spend_line(client))
+    except (ModelUnavailableError, SizeLimitError, ValueError, FileNotFoundError, en.BudgetExceeded,
+            en.sr.ModelUnavailableError, en.sr.SizeLimitError) as exc:  # en.sr differs from this module under -m
         print(f"[stopped] {exc}")
         return 1
     except KeyboardInterrupt:  # P5-C4: cancellation keeps the partial audit log and classify progress

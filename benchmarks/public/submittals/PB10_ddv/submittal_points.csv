@@ -1,0 +1,8 @@
+point_name,description,ddc_hardware_id,io_type,units,range,settings,alarm,device_tag
+DDV-10-ZT,Zone temperature,DDC-DDV10,AI,degC,4.4 to 37.8,,,TS-10-Z
+DDV-10-CFLOW,Cold deck airflow,DDC-DDV10,AI,L/s,0 to 944,,"L3 low alarm under 70% of setpoint, 5 min delay",FS-10-CD
+DDV-10-HFLOW,Hot deck airflow,DDC-DDV10,AI,L/s,0 to 944,,,FS-10-HD
+DDV-10-CDMP,Cold deck damper command,DDC-DDV10,AO,%,0 to 100,,,DA-10-CD
+DDV-10-HDMP,Hot deck damper command,DDC-DDV10,AO,%,0 to 100,,,DA-10-HD
+DDV-10-DAT1,Discharge air temperature 1,DDC-DDV10,AI,degC,-1.1 to 54.4,,,TT-10-DA1
+DDV-10-DAT2,Discharge air temperature 2,DDC-DDV10,AI,degC,-1.1 to 54.4,,,TT-10-DA2

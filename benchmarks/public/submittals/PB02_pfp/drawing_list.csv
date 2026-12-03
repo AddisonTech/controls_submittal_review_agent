@@ -1,0 +1,8 @@
+device_tag,description,ddc_hardware_id,sheet,connected_points
+TS-2-Z,"Zone temperature sensor, zone temperature",DDC-PFP2,M-302,PFP-2-ZT
+TT-2-DA,"Temperature sensor, discharge air temperature",DDC-PFP2,M-302,PFP-2-DAT
+FS-2-AF,"Airflow sensor, primary airflow",DDC-PFP2,M-302,PFP-2-FLOW
+DA-2-PA,"Damper actuator, primary damper command",DDC-PFP2,M-302,PFP-2-DMP
+M-2-FAN,"Fan motor, parallel fan start/stop",DDC-PFP2,M-302,PFP-2-FAN-C
+CS-2-FAN,"Current switch, parallel fan status",DDC-PFP2,M-302,PFP-2-FAN-S
+VLV-2-HW,"Control valve actuator, heating valve command",DDC-PFP2,M-302,PFP-2-HWV

@@ -1,0 +1,17 @@
+CONTRACTOR SUBMITTAL: SEQUENCE OF OPERATION (synthetic test document, case PB04)
+SUBMITTAL FOR: SECTION 23 09 93, Dual-Duct VAV Terminal Unit DDV-4
+Paragraph numbers follow the specification. Paragraphs with a letter suffix are contractor additions.
+
+SECTION: 3.1 | Zone Temperature
+3.1.1 Setpoints are 70 °F heating and 75 °F cooling when occupied, and 60 °F heating and 85 °F cooling when unoccupied.
+
+SECTION: 3.2 | Deck Dampers
+3.2.1 As the cooling loop goes from 0 to 100 percent, the cold deck damper moves from 250 cfm up to 1000 cfm.
+3.2.2 As the heating loop goes from 0 to 100 percent, the hot deck damper moves from 250 cfm up to 600 cfm.
+3.2.3 Only one deck damper is ever above its minimum position at a time.
+
+SECTION: 3.3 | Discharge Air
+3.3.1 Discharge air temperature is the average of the two sensors DDV-4-DAT1 and DDV-4-DAT2.
+
+SECTION: 3.4 | Alarms
+3.4.1 A Level 3 alarm is set when total airflow is under 70 percent of setpoint for 5 minutes with the air handler running.

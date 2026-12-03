@@ -1,0 +1,8 @@
+point_name,description,ddc_hardware_id,io_type,units,range,settings,alarm,device_tag
+PFP-8-ZT,Zone temperature,DDC-PFP8,AI,°F,40-100,,,TS-8-Z
+PFP-8-DAT,Discharge air temperature,DDC-PFP8,AI,°F,30-130,,,TT-8-AD
+PFP-8-FLOW,Primary airflow,DDC-PFP8,AI,cfm,0-2000,,,FS-8-AF
+PFP-8-DMP,Primary damper command,DDC-PFP8,AO,%,0-100,,,DA-8-PA
+PFP-8-FAN-C,Parallel fan start/stop,DDC-PFP8,BO,-,Off/On,,,M-8-FAN
+PFP-8-FAN-S,Parallel fan status,DDC-PFP8,BI,-,Off/On,,Level 2: status differs from command for 15 s,CS-8-FAN
+PFP-8-HWV,Heating valve command,DDC-PFP8,AO,%,0-100,,,VLV-8-HW

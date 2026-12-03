@@ -1,0 +1,5 @@
+SEQ: DDC-VAV1 averages VAV-1-ZT1, VAV-1-ZT2 and VAV-1-ZT3 for zone temperature control
+SEQ: DDC-VAV1 modulates VAV-1-DMP to hold VAV-1-FLOW at the airflow setpoint
+SEQ: DDC-VAV1 monitors VAV-1-DAT and reports it to the BAS
+SEQ: DDC-VAV1 uses VAV-1-OCC for occupied standby and VAV-1-CO2 to raise the minimum airflow
+SEQ: DDC-VAV1 reads AHU-1-SF-STS from the BAS network before releasing the damper

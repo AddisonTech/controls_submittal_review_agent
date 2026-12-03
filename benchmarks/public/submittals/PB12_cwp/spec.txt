@@ -1,0 +1,46 @@
+SPECIFICATION EXCERPT (synthetic test document, case PB12)
+SECTION 23 09 93 SEQUENCES OF OPERATION FOR HVAC CONTROLS
+SYSTEM: Condenser Water System CWS-12
+
+PART 1 GENERAL
+1.1 Provide a points schedule in tabular form for each HVAC system, with each row representing a hardware point, network point or configuration point.
+1.2 Alarm generation is the monitoring of a value, comparison of the value to alarm conditions and the creation of an alarm when the conditions set for the alarm are met.
+1.3 Values in this section are stated in inch-pound units. A submittal may state values in SI units when they convert to the specified value.
+1.4 The sequences below are the minimum required behavior. Do not change a specified value without approval.
+
+PART 3 EXECUTION, SEQUENCE OF OPERATION
+SECTION: 3.1 | Condenser Water Pumps
+3.1.1 A condenser water pump shall start when its chiller is enabled, and the chiller shall not start until the pump is proven on.
+
+SECTION: 3.2 | Cooling Tower Fans
+3.2.1 The tower fans shall modulate to hold the condenser water supply temperature at 83 °F.
+3.2.2 A tower fan shall not run unless a condenser water pump is proven on.
+3.2.3 A tower fan vibration switch shall stop its fan through a hardwired interlock and the BAS shall set a Level 2 alarm.
+
+SECTION: 3.3 | Bypass and Basin
+3.3.1 The tower bypass valve shall modulate to keep the condenser water supply temperature at or above 68 °F.
+3.3.2 The basin heater shall run below 42 °F basin temperature and shall not run when the basin low level switch is in alarm.
+
+SECTION: 3.4 | Alarms
+3.4.1 If the condenser water supply temperature is above 92 °F for 10 minutes, a Level 3 alarm shall be set.
+
+POINTS SCHEDULE: CWS-12
+point_name | description | io_type | units | range | alarm
+CWS-12-CT1-FAN-C | Tower 1 fan start/stop | BO | - | Off/On | -
+CWS-12-CT1-FAN-S | Tower 1 fan status | BI | - | Off/On | Level 2: status differs from command for 15 s
+CWS-12-CT1-FAN-SPD | Tower 1 fan speed command | AO | % | 0 to 100 | -
+CWS-12-CT1-VIB | Tower 1 fan vibration switch | BI | - | Normal/Trip | Level 2: on trip
+CWS-12-CT2-FAN-C | Tower 2 fan start/stop | BO | - | Off/On | -
+CWS-12-CT2-FAN-S | Tower 2 fan status | BI | - | Off/On | Level 2: status differs from command for 15 s
+CWS-12-CT2-FAN-SPD | Tower 2 fan speed command | AO | % | 0 to 100 | -
+CWS-12-CT2-VIB | Tower 2 fan vibration switch | BI | - | Normal/Trip | Level 2: on trip
+CWS-12-BASIN-T | Basin water temperature | AI | degF | 20 to 120 | -
+CWS-12-BASIN-LVL | Basin low level switch | BI | - | Normal/Low | Level 3: on trip
+CWS-12-HTR-C | Basin heater enable | BO | - | Off/On | -
+CWS-12-CWS-T | Condenser water supply temperature | AI | degF | 30 to 130 | Level 3: above 92 degF for 10 min
+CWS-12-CWR-T | Condenser water return temperature | AI | degF | 30 to 130 | -
+CWS-12-BYP-V | Tower bypass valve command | AO | % | 0 to 100 | -
+CWS-12-CWP1-C | Condenser water pump 1 start/stop | BO | - | Off/On | -
+CWS-12-CWP1-S | Condenser water pump 1 status | BI | - | Off/On | Level 2: status differs from command for 15 s
+CWS-12-CWP2-C | Condenser water pump 2 start/stop | BO | - | Off/On | -
+CWS-12-CWP2-S | Condenser water pump 2 status | BI | - | Off/On | Level 2: status differs from command for 15 s

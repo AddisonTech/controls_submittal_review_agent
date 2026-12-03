@@ -1,0 +1,9 @@
+device_tag,description,ddc_hardware_id,sheet,connected_points
+TS-4-Z,"Zone temperature sensor, zone temperature",DDC-DDV4,M-304,DDV-4-ZT
+FS-4-CD,"Airflow sensor, cold deck airflow",DDC-DDV4,M-304,DDV-4-CFLOW
+FS-4-HD,"Airflow sensor, hot deck airflow",DDC-DDV4,M-304,DDV-4-HFLOW
+DA-4-CD,"Damper actuator, cold deck damper command",DDC-DDV4,M-304,DDV-4-CDMP
+DA-4-HD,"Damper actuator, hot deck damper command",DDC-DDV4,M-304,DDV-4-HDMP
+TT-4-DA1,"Temperature sensor, discharge air temperature 1",DDC-DDV4,M-304,DDV-4-DAT1
+TT-4-DA2,"Temperature sensor, discharge air temperature 2",DDC-DDV4,M-304,DDV-4-DAT2
+MX-4-DD,"Mixing section baffle, fixed",-,M-304,"none (fixed baffle, no BAS connection)"

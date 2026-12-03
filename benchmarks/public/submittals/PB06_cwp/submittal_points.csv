@@ -1,0 +1,19 @@
+point_name,description,ddc_hardware_id,io_type,units,range,settings,alarm,device_tag
+CWS-6-CT1-FAN-C,Tower 1 fan start/stop,DDC-CWS6A,BO,-,Off/On,,,VFD-6-CT1
+CWS-6-CT1-FAN-S,Tower 1 fan status,DDC-CWS6A,BI,-,Off/On,,"L2 command/status mismatch alarm, 15 s delay",VFD-6-CT1
+CWS-6-CT1-FAN-SPD,Tower 1 fan speed command,DDC-CWS6A,AO,%,0 to 100,,,VFD-6-CT1
+CWS-6-CT1-VIB,Tower 1 fan vibration switch,DDC-CWS6A,BI,-,Normal/Trip,,L2 alarm when tripped,VS-6-CT1
+CWS-6-CT2-FAN-C,Tower 2 fan start/stop,DDC-CWS6A,BO,-,Off/On,,,VFD-6-CT2
+CWS-6-CT2-FAN-S,Tower 2 fan status,DDC-CWS6A,BI,-,Off/On,,"L2 command/status mismatch alarm, 15 s delay",VFD-6-CT2
+CWS-6-CT2-FAN-SPD,Tower 2 fan speed command,DDC-CWS6A,AO,%,0 to 100,,,VFD-6-CT2
+CWS-6-CT2-VIB,Tower 2 fan vibration switch,DDC-CWS6A,BI,-,Normal/Trip,,L2 alarm when tripped,VS-6-CT2
+CWS-6-BASIN-T,Basin water temperature,DDC-CWS6A,AI,degC,-6.7 to 48.9,,,TT-6-BSN
+CWS-6-BASIN-LVL,Basin low level switch,DDC-CWS6A,BI,-,Normal/Low,,L3 alarm when tripped,LS-6-BSN
+CWS-6-HTR-C,Basin heater enable,DDC-CWS6A,BO,-,Off/On,,,HTR-6-BSN
+CWS-6-CWS-T,Condenser water supply temperature,DDC-CWS6B,AI,degC,-1.1 to 54.4,,"L3 high alarm at 35 degC, 10 min delay",TT-6-CWS
+CWS-6-CWR-T,Condenser water return temperature,DDC-CWS6B,AI,degC,-1.1 to 54.4,,,TT-6-CWR
+CWS-6-BYP-V,Tower bypass valve command,DDC-CWS6B,AO,%,0 to 100,,,VLV-6-BYP
+CWS-6-CWP1-C,Condenser water pump 1 start/stop,DDC-CWS6B,BO,-,Off/On,,,P-6-CWP1
+CWS-6-CWP1-S,Condenser water pump 1 status,DDC-CWS6B,BI,-,Off/On,,"L2 command/status mismatch alarm, 15 s delay",CS-6-CWP1
+CWS-6-CWP2-C,Condenser water pump 2 start/stop,DDC-CWS6B,BO,-,Off/On,,,P-6-CWP2
+CWS-6-CWP2-S,Condenser water pump 2 status,DDC-CWS6B,BI,-,Off/On,,"L2 command/status mismatch alarm, 15 s delay",CS-6-CWP2

@@ -1,0 +1,16 @@
+device_tag,description,ddc_hardware_id,sheet,connected_points
+VFD-12-CT1,"Variable frequency drive, tower 1 fan start/stop",DDC-CWS12A,M-306,CWS-12-CT1-FAN-C; CWS-12-CT1-FAN-S; CWS-12-CT1-FAN-SPD
+VS-12-CT1,"Vibration switch, tower 1 fan vibration switch",DDC-CWS12A,M-306,CWS-12-CT1-VIB
+VFD-12-CT2,"Variable frequency drive, tower 2 fan start/stop",DDC-CWS12A,M-306,CWS-12-CT2-FAN-C; CWS-12-CT2-FAN-S; CWS-12-CT2-FAN-SPD
+VS-12-CT2,"Vibration switch, tower 2 fan vibration switch",DDC-CWS12A,M-306,CWS-12-CT2-VIB
+TT-12-BSN,"Temperature sensor, basin water temperature",DDC-CWS12A,M-306,CWS-12-BASIN-T
+LS-12-BSN,"Level switch, basin low level switch",DDC-CWS12A,M-306,CWS-12-BASIN-LVL
+HTR-12-BSN,"Basin heater contactor, basin heater enable",DDC-CWS12A,M-306,CWS-12-HTR-C
+TT-12-CWS,"Temperature sensor, condenser water supply temperature",DDC-CWS12B,M-306,CWS-12-CWS-T
+TT-12-CWR,"Temperature sensor, condenser water return temperature",DDC-CWS12B,M-306,CWS-12-CWR-T
+VLV-12-BYP,"Control valve actuator, tower bypass valve command",DDC-CWS12B,M-306,CWS-12-BYP-V
+P-12-CWP1,"Pump motor, condenser water pump 1 start/stop",DDC-CWS12B,M-306,CWS-12-CWP1-C
+CS-12-CWP1,"Current switch, condenser water pump 1 status",DDC-CWS12B,M-306,CWS-12-CWP1-S
+P-12-CWP2,"Pump motor, condenser water pump 2 start/stop",DDC-CWS12B,M-306,CWS-12-CWP2-C
+CS-12-CWP2,"Current switch, condenser water pump 2 status",DDC-CWS12B,M-306,CWS-12-CWP2-S
+TG-12-CWS,"Condenser water supply thermometer, local",-,M-306,"none (local thermometer, no BAS connection)"

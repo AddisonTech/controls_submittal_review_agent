@@ -11,7 +11,7 @@ Scans the files about to be committed (staged by default) for:
     variable; the file must live outside the repo). A hit names the term's line number in
     that file and never prints the term or the line it was found on.
 Package files that are not text (.pdf, .xlsx) are accepted only when their SHA-256 is in
-a frozen synthetic dataset manifest.
+a frozen synthetic dataset manifest or the public benchmark manifest.
 
 Run:  .venv\\Scripts\\python.exe tools\\scrub_check.py                 staged files
       .venv\\Scripts\\python.exe tools\\scrub_check.py --since origin/main
@@ -34,6 +34,7 @@ from typing import Optional
 ROOT = Path(__file__).resolve().parent.parent
 BINARY = {".pdf", ".xlsx", ".xls", ".docx", ".png", ".jpg", ".jpeg", ".gif", ".zip", ".gguf", ".bin"}
 MANIFESTS = (ROOT / "tests" / "fixtures" / "datasets.json", ROOT / "eval_sets" / "datasets.json")
+BENCH_MANIFEST = ROOT / "benchmarks" / "public" / "manifest.json"  # the public benchmark lists its files per submittal
 EXAMPLES = "correction_examples/"
 STORE_DIRS = ("csra_cases/", "case_store/", "_gate/")
 
@@ -71,6 +72,9 @@ def frozen_hashes() -> set[str]:
         if manifest.is_file():
             for info in json.loads(manifest.read_text(encoding="utf-8")).get("datasets", {}).values():
                 known.update(info.get("files", {}).values())
+    if BENCH_MANIFEST.is_file():
+        for info in json.loads(BENCH_MANIFEST.read_text(encoding="utf-8")).get("submittals", {}).values():
+            known.update(info.get("files", {}).values())
     return known
 
 

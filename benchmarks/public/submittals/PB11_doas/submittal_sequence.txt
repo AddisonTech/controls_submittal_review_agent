@@ -1,0 +1,19 @@
+CONTRACTOR SUBMITTAL: SEQUENCE OF OPERATION (synthetic test document, case PB11)
+SUBMITTAL FOR: SECTION 23 09 93, Dedicated Outdoor Air System DOAS-11
+Paragraph numbers follow the specification. Paragraphs with a letter suffix are contractor additions.
+
+SECTION: 3.1 | Start and Stop
+3.1.1 The outdoor air damper opens first; the supply fan starts only after the end switch proves the damper open.
+3.1.2 The exhaust fan starts 30 seconds after the supply fan proves on.
+
+SECTION: 3.2 | Energy Recovery
+3.2.1 The energy recovery wheel runs only while the exhaust fan is proven on.
+3.2.2 The wheel stops between 50 °F and 64 °F outdoor air temperature and slows for frost protection below 15 °F.
+
+SECTION: 3.3 | Supply Air Temperature
+3.3.1 The controller uses the lower reading of DOAS-11-OAT1 and DOAS-11-OAT2 as the outdoor air temperature.
+3.3.2 Supply air temperature setpoint is 63 °F in cooling and 68 °F in heating.
+
+SECTION: 3.4 | Safeties and Alarms
+3.4.1 On a duct smoke detector alarm the BAS stops both fans and sets a Level 1 alarm.
+3.4.2 Below 38 °F leaving the heating coil, the low limit thermostat stops the supply fan, closes the outdoor air damper and opens the heating valve fully through a hardwired interlock.

@@ -1,0 +1,8 @@
+device_tag,description,ddc_hardware_id,sheet,connected_points
+TS-10-Z,"Zone temperature sensor, zone temperature",DDC-DDV10,M-304,DDV-10-ZT
+FS-10-CD,"Airflow sensor, cold deck airflow",DDC-DDV10,M-304,DDV-10-CFLOW
+FS-10-HD,"Airflow sensor, hot deck airflow",DDC-DDV10,M-304,DDV-10-HFLOW
+DA-10-CD,"Damper actuator, cold deck damper command",DDC-DDV10,M-304,DDV-10-CDMP
+DA-10-HD,"Damper actuator, hot deck damper command",DDC-DDV10,M-304,DDV-10-HDMP
+TT-10-DA1,"Temperature sensor, discharge air temperature 1",DDC-DDV10,M-304,DDV-10-DAT1
+TT-10-DA2,"Temperature sensor, discharge air temperature 2",DDC-DDV10,M-304,DDV-10-DAT2

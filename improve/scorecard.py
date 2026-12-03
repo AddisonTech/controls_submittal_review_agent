@@ -112,8 +112,8 @@ def totals(per_set: list[dict]) -> dict:
             "seconds": round(sum(s["seconds"] for s in per_set), 1)}
 
 
-def build(per_set: list[dict], client, library: dict, human: Optional[dict] = None) -> dict:
-    return {"recorded_at": datetime.now().isoformat(timespec="seconds"), "git_commit": git_commit(),
+def build(per_set: list[dict], client, library: dict, human: Optional[dict] = None, backend: str = "") -> dict:
+    return {"backend": backend, "recorded_at": datetime.now().isoformat(timespec="seconds"), "git_commit": git_commit(),
             "agent_version": sr.VERSION, "library_version": library["library_version"],
             "library_sha256": rl.library_sha256(library), "library_rules": len(library["rules"]),
             "prompt_version": sr.PROMPT_VERSION, "prompt_sha256": prompt_sha256(),
@@ -136,6 +136,9 @@ def delta(card: dict, prev: Optional[dict]) -> dict:
 def compare(card: dict, base: dict) -> list[str]:
     if card["sets"] != base["sets"]:
         return [f"the baseline covers different sets ({', '.join(base['sets'])}); accept a new baseline first"]
+    if card.get("backend", "") != base.get("backend", ""):
+        return [f"the baseline was made on backend {base.get('backend') or 'default'}, not "
+                f"{card.get('backend') or 'default'}; each backend keeps its own baseline"]
     t, b = card["totals"], base["totals"]
     problems = []
     if t["caught"] < b["caught"]:
@@ -149,6 +152,12 @@ def compare(card: dict, base: dict) -> list[str]:
     if card["library_sha256"] != base["library_sha256"] and card["library_version"] == base["library_version"]:
         problems.append(f"the rule library changed but its version is still {card['library_version']}; bump it")
     return problems
+
+
+# Decision: each backend keeps its own scorecards and baseline, so a change must hold its ground on the backend in
+#           use. The default backend (Ollama with the configured model) keeps the original folder and files.
+def cards_dir_for(cards_dir: Path, backend: str = "") -> Path:
+    return Path(cards_dir) / "backends" / backend if backend else Path(cards_dir)
 
 
 def baseline(cards_dir: Path) -> Optional[dict]:

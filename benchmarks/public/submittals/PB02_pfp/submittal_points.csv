@@ -1,0 +1,8 @@
+point_name,description,ddc_hardware_id,io_type,units,range,settings,alarm,device_tag
+PFP-2-ZT,Zone temperature,DDC-PFP2,AI,degC,4.4 to 37.8,,,TS-2-Z
+PFP-2-DAT,Discharge air temperature,DDC-PFP2,AI,degC,-1.1 to 54.4,,,TT-2-DA
+PFP-2-FLOW,Primary airflow,DDC-PFP2,AI,L/s,0 to 944,,,FS-2-AF
+PFP-2-DMP,Primary damper command,DDC-PFP2,AO,%,0 to 100,,,DA-2-PA
+PFP-2-FAN-C,Parallel fan start/stop,DDC-PFP2,DO,-,Off/On,,,M-2-FAN
+PFP-2-FAN-S,Parallel fan status,DDC-PFP2,DI,-,Off/On,,"L2 command/status mismatch alarm, 15 s delay",CS-2-FNA
+PFP-2-HWV,Heating valve command,DDC-PFP2,AO,%,0 to 100,,,VLV-2-HW

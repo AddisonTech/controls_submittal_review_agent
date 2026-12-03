@@ -1,0 +1,13 @@
+device_tag,description,ddc_hardware_id,sheet,connected_points
+TT-5-OA1,"Temperature sensor, outdoor air temperature 1",DDC-DOAS5,M-305,DOAS-5-OAT1
+TT-5-SA,"Temperature sensor, supply air temperature",DDC-DOAS5,M-305,DOAS-5-SAT
+VFD-5-SF,"Variable frequency drive, supply fan start/stop",DDC-DOAS5,M-305,DOAS-5-SF-C
+CS-5-SF,"Current switch, supply fan status",DDC-DOAS5,M-305,DOAS-5-SF-S
+VFD-5-EF,"Variable frequency drive, exhaust fan start/stop",DDC-DOAS5,M-305,DOAS-5-EF-C
+CS-5-EF,"Current switch, exhaust fan status",DDC-DOAS5,M-305,DOAS-5-EF-S
+WM-5-ERW,"Wheel motor, energy recovery wheel start/stop",DDC-DOAS5,M-305,DOAS-5-ERW-C
+ES-5-OAD,"End switch, outdoor air damper end switch",DDC-DOAS5,M-305,DOAS-5-OAD-ES
+VLV-5-CC,"Control valve actuator, cooling valve command",DDC-DOAS5,M-305,DOAS-5-CCV
+VLV-5-HC,"Control valve actuator, heating valve command",DDC-DOAS5,M-305,DOAS-5-HCV
+SD-5-SA,"Duct smoke detector, duct smoke detector",DDC-DOAS5,M-305,DOAS-5-SD
+FZ-5-HC,"Low limit thermostat, low limit thermostat",DDC-DOAS5,M-305,DOAS-5-FZ

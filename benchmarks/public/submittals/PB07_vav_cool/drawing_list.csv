@@ -1,0 +1,10 @@
+device_tag,description,ddc_hardware_id,sheet,connected_points
+TS-7-Z1,"Zone temperature sensor, zone temperature 1",DDC-VAV7,M-301,VAV-7-ZT1
+TS-7-Z2,"Zone temperature sensor, zone temperature 2",DDC-VAV7,M-301,VAV-7-ZT2
+TS-7-Z3,"Zone temperature sensor, zone temperature 3",DDC-VAV7,M-301,VAV-7-ZT3
+TT-7-DA,"Temperature sensor, discharge air temperature",DDC-VAV7,M-301,VAV-7-DAT
+FS-7-AF,"Airflow sensor, primary airflow",DDC-VAV7,M-301,VAV-7-FLOW
+DA-7-VAV,"Damper actuator, damper command",DDC-VAV7,M-301,VAV-7-DMP
+OS-7-Z,"Occupancy sensor, occupancy sensor",DDC-VAV7,M-301,VAV-7-OCC
+CO2-7-Z,"Carbon dioxide sensor, zone carbon dioxide",DDC-VAV7,M-301,VAV-7-CO2
+BD-7-INL,"Inlet balancing damper, manual",-,M-301,"none (manual damper, no BAS connection)"

@@ -1,0 +1,19 @@
+CONTRACTOR SUBMITTAL: SEQUENCE OF OPERATION (synthetic test document, case PB03)
+SUBMITTAL FOR: SECTION 23 09 93, Series Fan-Powered Terminal Unit SFP-3
+Paragraph numbers follow the specification. Paragraphs with a letter suffix are contractor additions.
+
+SECTION: 3.1 | Zone Temperature
+3.1.1 In the Occupied mode the setpoints are 21.1 °C (70 °F) heating and 23.9 °C (75 °F) cooling; unoccupied they are 15.6 °C (60 °F) heating and 29.4 °C (85 °F) cooling.
+3.1.2 The controller uses the average of SFP-3-ZT1 and SFP-3-ZT2 as the zone temperature; SFP-3-ZT3 is for display only.
+
+SECTION: 3.2 | Series Fan
+3.2.1 The series fan runs all the time when occupied and on demand in Setback and Setup.
+3.2.1a The series fan speed is set at balancing and is not changed by the controller.
+
+SECTION: 3.3 | Primary Airflow and Heating
+3.3.1 The primary air damper holds an airflow setpoint of 118 L/s (250 cfm) to 519 L/s (1100 cfm) as the cooling loop goes from 0 to 100 percent.
+3.3.2 Whenever the series fan is off the heating valve is closed.
+3.3.3 In heating, discharge air temperature is held at or below 32.2 °C (90 °F).
+
+SECTION: 3.4 | Alarms
+3.4.1 A Level 2 alarm is set and the primary air damper goes to minimum when the series fan status and command disagree for 15 seconds.

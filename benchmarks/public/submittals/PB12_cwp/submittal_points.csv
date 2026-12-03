@@ -1,0 +1,19 @@
+point_name,description,ddc_hardware_id,io_type,units,range,settings,alarm,device_tag
+CWS-12-CT1-FAN-C,Tower 1 fan start/stop,DDC-CWS12A,DO,-,Off/On,,,VFD-12-CT1
+CWS-12-CT1-FAN-S,Tower 1 fan status,DDC-CWS12A,DI,-,Off/On,,Level 2: status differs from command for 15 s,VFD-12-CT1
+CWS-12-CT1-FAN-SPD,Tower 1 fan speed command,DDC-CWS12A,AO,%,0 to 100,,,VFD-12-CT1
+CWS-12-CT1-VIB,Tower 1 fan vibration switch,DDC-CWS12A,DI,-,Normal/Trip,,Level 2: on trip,VS-12-CT1
+CWS-12-CT2-FAN-C,Tower 2 fan start/stop,DDC-CWS12A,DO,-,Off/On,,,VFD-12-CT2
+CWS-12-CT2-FAN-S,Tower 2 fan status,DDC-CWS12A,DI,-,Off/On,,Level 2: status differs from command for 15 s,VFD-12-CT2
+CWS-12-CT2-FAN-SPD,Tower 2 fan speed command,DDC-CWS12A,AO,%,0 to 100,,,VFD-12-CT2
+CWS-12-CT2-VIB,Tower 2 fan vibration switch,DDC-CWS12A,DI,-,Normal/Trip,,Level 2: on trip,VS-12-CT2
+CWS-12-BASIN-T,Basin water temperature,DDC-CWS12A,AI,degF,20 to 120,,,TT-12-BSN
+CWS-12-BASIN-LVL,Basin low level switch,DDC-CWS12A,DI,-,Normal/Low,,Level 3: on trip,LS-12-BSN
+CWS-12-HTR-C,Basin heater enable,DDC-CWS12A,DO,-,Off/On,,,HTR-12-BSN
+CWS-12-CWS-T,Condenser water supply temperature,DDC-CWS12B,AI,degF,30 to 130,,Level 3: above 92 degF for 10 min,TT-12-CWS
+CWS-12-CWR-T,Condenser water return temperature,DDC-CWS12B,AI,degF,30 to 130,,,TT-12-CWR
+CWS-12-BYP-V,Tower bypass valve command,DDC-CWS12B,AO,%,0 to 100,,,VLV-12-BYP
+CWS-12-CWP1-C,Condenser water pump 1 start/stop,DDC-CWS12B,DO,-,Off/On,,,P-12-CWP1
+CWS-12-CWP1-S,Condenser water pump 1 status,DDC-CWS12B,DI,-,Off/On,,Level 2: status differs from command for 15 s,CS-12-CWP1
+CWS-12-CWP2-C,Condenser water pump 2 start/stop,DDC-CWS12B,DO,-,Off/On,,,P-12-CWP2
+CWS-12-CWP2-S,Condenser water pump 2 status,DDC-CWS12B,DI,-,Off/On,,Level 2: status differs from command for 15 s,CS-12-CWP2

@@ -1,15 +1,18 @@
-"""Review engines for the Controls Submittal Review Agent v2.
+"""Review engines for the Controls Submittal Review Agent.
 
-  gemma3:4b       the local model through Ollama on this machine (default, free)
-  claude-haiku    Claude Haiku 5.5 through the Anthropic API (opt-in)
-  claude-sonnet   Claude Sonnet 5.5 through the Anthropic API (opt-in)
+Two backends, picked with --backend (or "backend" in api_config.json):
+  ollama   the local model through Ollama on this machine (default, free);
+           the model is model_name in review_config.json (gemma3:4b) unless --model names another
+  claude   Claude through the Anthropic API (opt-in); --model claude-haiku-5-5, claude-sonnet-5-5
+           or claude-opus-5-5 (default: claude_model in api_config.json)
+The v2 flag --engine gemma3:4b | claude-haiku | claude-sonnet still works and maps onto these.
 
-Every engine gets the same prompt text and the same reply schema, and every
-reply goes through the same code checks in the agent. The Claude engines differ
+Every backend gets the same prompt text and the same reply schema, and every
+reply goes through the same code checks in the agent. The Claude backend differs
 only in transport: the instructions go in a cached system block (prompt caching
 on), the reply format goes in output_config.format, and each call is priced
 from its usage and written to a spend ledger. A hard stop refuses any call
-that could take the total past the task budget.
+that could take the total past the spend cap in api_config.json.
 
 The API key comes from the ANTHROPIC_API_KEY environment variable. It is never
 printed, logged or written to any file by this code.
@@ -32,28 +35,71 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Optional
 
+from pydantic import BaseModel, Field
+
 import submittal_review as sr
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_ENGINE = "gemma3:4b"
-ENGINE_CHOICES = ("gemma3:4b", "claude-haiku", "claude-sonnet")
+ENGINE_CHOICES = ("gemma3:4b", "claude-haiku", "claude-sonnet")  # the v2 --engine flag, kept as it was
 CLAUDE_MODELS = {"claude-haiku": "claude-haiku-5-5", "claude-sonnet": "claude-sonnet-5-5"}
-# USD per million tokens, Anthropic first-party API list prices (skill reference cached 2026-11-03).
-# Cache writes are 1.25x input (5 minute TTL); cache reads are 0.1x on Haiku 5.5 and 0.05x on Sonnet 5.5.
+BACKENDS = ("ollama", "claude")
+DEFAULT_BACKEND = "ollama"
+# USD per million tokens, Anthropic first-party API list prices, read from
+# https://platform.claude.com/docs/en/about-claude/pricing on 2026-12-03 (global routing, standard speed).
+# Cache writes are the 5 minute TTL price (1.25x input). Cache reads are 0.1x input on Haiku 5.5 and 0.05x on
+# Sonnet 5.5 and Opus 5.5. Haiku 5.5 charges the long prices for a request whose prompt is over 100,000 tokens.
+PRICES_CHECKED_ON = "2026-12-03"
 PRICES_PER_MTOK = {
     "claude-haiku-5-5": {"input": 0.10, "output": 0.50, "cache_write": 0.125, "cache_read": 0.01,
                          "long_input": 0.50, "long_output": 2.50, "long_threshold": 100_000},
     "claude-sonnet-5-5": {"input": 2.00, "output": 10.00, "cache_write": 2.50, "cache_read": 0.10},
+    "claude-opus-5-5": {"input": 4.00, "output": 20.00, "cache_write": 5.00, "cache_read": 0.20},
 }
-CLAUDE_EFFORT = "medium"  # set explicitly and logged: Haiku 5.5 defaults to medium, Sonnet 5.5 to high
+CLAUDE_MODEL_IDS = tuple(PRICES_PER_MTOK)
+CLAUDE_EFFORT = "medium"  # set explicitly and logged: Haiku 5.5 and Opus 5.5 default to medium, Sonnet 5.5 to high
 CLAUDE_MAX_TOKENS = 8000  # thinking plus the JSON reply; a reply cut off here is a failed attempt
-TASK_BUDGET_USD = 50.00  # hard stop for the whole v2 task, across every run
+TASK_BUDGET_USD = 50.00  # v2 only: the hard stop for the v2 validation task (tools/validate_v2.py and its ledger)
 LEDGER = HERE / "validation" / "v2" / "spend_ledger.jsonl"
 OLLAMA_NUM_CTX = 8192  # v2 prompts carry a whole section; v1 prompts are unchanged
+API_CONFIG = HERE / "api_config.json"
 
 
 class BudgetExceeded(RuntimeError):
-    """The next call could take total Claude spend past the task budget; the run stops cleanly."""
+    """The next call could take total Claude spend past the cap; the run stops cleanly before the call."""
+
+
+# Decision: backend choice, Claude settings and the spend cap live in a config file a person edits, like
+# review_config.json; the agent never changes it. The cap counts every call in its ledger, across runs.
+class ApiConfig(BaseModel):
+    backend: str = Field(default=DEFAULT_BACKEND, pattern="^(ollama|claude)$")
+    claude_model: str = "claude-sonnet-5-5"
+    claude_effort: str = Field(default=CLAUDE_EFFORT, pattern="^(low|medium|high|xhigh|max)$")
+    claude_max_tokens: int = Field(default=CLAUDE_MAX_TOKENS, gt=0, le=64000)
+    spend_cap_usd: float = Field(default=30.0, gt=0)
+    spend_ledger: str = "benchmarks/public/spend_ledger.jsonl"
+
+    model_config = {"extra": "forbid"}
+
+
+def load_api_config(path: Optional[Path] = None) -> ApiConfig:
+    path = Path(path or API_CONFIG)
+    if not path.is_file():
+        return ApiConfig()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{path.name}: not valid JSON ({exc})") from exc
+    cfg = ApiConfig(**data)
+    if cfg.claude_model not in PRICES_PER_MTOK:
+        raise ValueError(f"{path.name}: claude_model {cfg.claude_model} has no recorded price; "
+                         f"choose one of {', '.join(CLAUDE_MODEL_IDS)}")
+    return cfg
+
+
+def ledger_path(api: ApiConfig) -> Path:
+    p = Path(api.spend_ledger)
+    return p if p.is_absolute() else HERE / p
 
 
 # Build Guide: v2 cost control
@@ -137,6 +183,8 @@ def frozen_public_set(folder: Path) -> bool:
     folder = Path(folder)
     if sr.run_identity(folder)["full_text_logging"]:  # a frozen v1 fixture or evaluation set
         return True
+    if public_benchmark_submittal(folder):
+        return True
     manifest = HERE / "validation" / "v2" / "datasets_v2.json"
     if not manifest.is_file():
         return False
@@ -154,8 +202,24 @@ def frozen_public_set(folder: Path) -> bool:
     return False
 
 
+PUBLIC_BENCH_MANIFEST = HERE / "benchmarks" / "public" / "manifest.json"
+
+
+def public_benchmark_submittal(folder: Path) -> bool:
+    """True when every file in the folder matches the frozen public benchmark manifest byte for byte."""
+    folder = Path(folder)
+    if not PUBLIC_BENCH_MANIFEST.is_file() or not folder.is_dir():
+        return False
+    entry = json.loads(PUBLIC_BENCH_MANIFEST.read_text(encoding="utf-8")).get("submittals", {}).get(folder.name)
+    if not entry:
+        return False
+    files = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in folder.iterdir() if p.is_file()}
+    return bool(files) and all(entry["files"].get(n) == h for n, h in files.items())
+
+
 def check_cloud_allowed(engine: str, folder: Path, allow_cloud: bool) -> None:
-    if engine in CLAUDE_MODELS and not allow_cloud and not frozen_public_set(folder):
+    cloud = engine in CLAUDE_MODELS or engine in PRICES_PER_MTOK or engine == "claude"
+    if cloud and not allow_cloud and not frozen_public_set(folder):
         raise ValueError(f"{engine} sends the package to the Anthropic API. {Path(folder).name} is not a frozen public "
                          "or synthetic test set, so it stays on this machine. Pass --allow-cloud to send it anyway.")
 
@@ -187,16 +251,23 @@ class OllamaEngine(sr.OllamaClient):
 
 
 # ---------------------------------------------------------------------------
-# Cloud engines: Claude Haiku 5.5 and Claude Sonnet 5.5
+# Cloud backend: Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 through the Anthropic API
 # ---------------------------------------------------------------------------
+KEY_HELP = ("ANTHROPIC_API_KEY is not set in the environment, so the Claude backend cannot run. Set it in your own "
+            "terminal, never in a file in this repository: PowerShell for this window only: $env:ANTHROPIC_API_KEY = "
+            "'<your key>'; or for every new window: setx ANTHROPIC_API_KEY \"<your key>\" and open a new terminal. "
+            "Then run again. The key is never printed, logged or written to any file.")
+
+
 class ClaudeEngine:
     """Claude through the Anthropic SDK. The client is injectable so tests run with the API mocked."""
 
     def __init__(self, engine: str, config: sr.ReviewConfig, guard: Optional[SpendGuard] = None, client: Any = None,
                  effort: str = CLAUDE_EFFORT, max_tokens: int = CLAUDE_MAX_TOKENS, run_label: str = "") -> None:
-        if engine not in CLAUDE_MODELS:
-            raise ValueError(f"unknown Claude engine {engine}")
-        self.engine, self.model = engine, CLAUDE_MODELS[engine]
+        model = CLAUDE_MODELS.get(engine, engine)  # a v2 engine name or a Claude model ID
+        if model not in PRICES_PER_MTOK:
+            raise ValueError(f"unknown Claude model {engine}; choose one of {', '.join(CLAUDE_MODEL_IDS)}")
+        self.engine, self.model = engine, model
         self.name = f"anthropic:{self.model}"
         self.model_digest = f"{self.model} (effort {effort}, max_tokens {max_tokens})"
         self.config, self.guard = config, guard or SpendGuard()
@@ -208,8 +279,7 @@ class ClaudeEngine:
     def preflight(self) -> None:
         if self._client is None:
             if not os.environ.get("ANTHROPIC_API_KEY"):
-                raise sr.ModelUnavailableError("ANTHROPIC_API_KEY is not set in the environment. Set it in this "
-                                               "shell, then run again. The key is never printed or logged.")
+                raise sr.ModelUnavailableError(KEY_HELP)
             import anthropic
             self._client = anthropic.Anthropic(timeout=float(self.config.model_timeout_seconds), max_retries=2)
         if self.guard.remaining() <= 0:
@@ -273,3 +343,86 @@ def make_engine(engine: str, config: sr.ReviewConfig, ollama_url: str = sr.DEFAU
     if engine in CLAUDE_MODELS:
         return ClaudeEngine(engine, config, guard=guard, client=client, run_label=run_label)
     raise ValueError(f"unknown engine {engine}; choose one of {', '.join(ENGINE_CHOICES)}")
+
+
+# ---------------------------------------------------------------------------
+# Backend choice: --backend ollama|claude and --model, shared by every entry point
+# ---------------------------------------------------------------------------
+def add_backend_args(ap) -> None:
+    ap.add_argument("--backend", choices=BACKENDS, default=None,
+                    help="ollama (local, default) or claude (Anthropic API); default from api_config.json")
+    ap.add_argument("--model", default=None,
+                    help="model for the backend: an Ollama model name (default model_name in review_config.json) or "
+                         f"a Claude model ({', '.join(CLAUDE_MODEL_IDS)}; default claude_model in api_config.json)")
+    ap.add_argument("--api-config", default=str(API_CONFIG), help="backend, Claude and spend cap settings")
+
+
+def resolve_backend(backend: Optional[str], model: Optional[str], config: sr.ReviewConfig,
+                    api: Optional[ApiConfig] = None) -> tuple[str, str]:
+    """(backend, model) after flags and config. Ollama defaults to model_name in review_config.json (gemma3:4b)."""
+    api = api or ApiConfig()
+    backend = backend or api.backend
+    if backend not in BACKENDS:
+        raise ValueError(f"unknown backend {backend}; choose one of {', '.join(BACKENDS)}")
+    if backend == "ollama":
+        if model and model in PRICES_PER_MTOK:
+            raise ValueError(f"{model} is a Claude model; pass --backend claude to use it")
+        return backend, model or config.model_name
+    model = CLAUDE_MODELS.get(model or "", model) or api.claude_model
+    if model not in PRICES_PER_MTOK:
+        raise ValueError(f"unknown Claude model {model}; choose one of {', '.join(CLAUDE_MODEL_IDS)}")
+    return backend, model
+
+
+def backend_key(backend: str, model: str, config: sr.ReviewConfig) -> str:
+    """The name per-backend records use. The default (Ollama with the configured model) keeps the empty key, so the
+    files written before backends existed stay the default backend's baseline."""
+    if backend == "ollama" and model == config.model_name:
+        return ""
+    return f"{backend}-{model}".replace(":", "-").replace("/", "-")
+
+
+def run_guard(api: Optional[ApiConfig] = None) -> SpendGuard:
+    api = api or ApiConfig()
+    return SpendGuard(ledger_path(api), api.spend_cap_usd)
+
+
+def make_backend(backend: str, model: str, config: sr.ReviewConfig, ollama_url: str = sr.DEFAULT_OLLAMA_URL,
+                 api: Optional[ApiConfig] = None, guard: Optional[SpendGuard] = None, client: Any = None,
+                 run_label: str = ""):
+    """One engine for a resolved (backend, model). Both backends answer classify() and generate() alike."""
+    api = api or ApiConfig()
+    if backend == "ollama":
+        if model != config.model_name:
+            config = config.model_copy(update={"model_name": model})
+        eng = OllamaEngine(config, ollama_url)
+        eng.engine = model
+        return eng
+    if backend == "claude":
+        return ClaudeEngine(model, config, guard=guard or run_guard(api), client=client, effort=api.claude_effort,
+                            max_tokens=api.claude_max_tokens, run_label=run_label)
+    raise ValueError(f"unknown backend {backend}; choose one of {', '.join(BACKENDS)}")
+
+
+def engine_from_args(args, config: sr.ReviewConfig, folder: Path, run_label: str = "", client: Any = None,
+                     guard: Optional[SpendGuard] = None):
+    """The engine a command line asked for. --backend/--model win; the v2 --engine flag still works; otherwise
+    api_config.json decides, and with no api_config.json the backend is Ollama with the configured model."""
+    api = load_api_config(Path(getattr(args, "api_config", None) or API_CONFIG))
+    backend, model = getattr(args, "backend", None), getattr(args, "model", None)
+    legacy = getattr(args, "engine", None)
+    if backend is None and model is None and legacy and legacy != DEFAULT_ENGINE:
+        backend, model = "claude", CLAUDE_MODELS[legacy]
+    backend, model = resolve_backend(backend, model, config, api)
+    if backend == "claude":
+        check_cloud_allowed(model, Path(folder), bool(getattr(args, "allow_cloud", False)))
+    return make_backend(backend, model, config, getattr(args, "ollama_url", sr.DEFAULT_OLLAMA_URL), api=api,
+                        guard=guard, client=client, run_label=run_label)
+
+
+def spend_line(engine: Any) -> str:
+    """One line of running spend for a Claude engine; empty for a local engine."""
+    guard = getattr(engine, "guard", None)
+    if guard is None:
+        return ""
+    return f"[spend] ${guard.spent():.4f} of the ${guard.cap:.2f} cap spent so far ({guard.ledger.name})"

@@ -1,0 +1,10 @@
+device_tag,description,ddc_hardware_id,sheet,connected_points
+TS-9-Z1,"Zone temperature sensor, zone temperature 1",DDC-SFP9,M-303,SFP-9-ZT1
+TS-9-Z2,"Zone temperature sensor, zone temperature 2",DDC-SFP9,M-303,SFP-9-ZT2
+TT-9-DA,"Temperature sensor, discharge air temperature",DDC-SFP9,M-303,SFP-9-DAT
+FS-9-AF,"Airflow sensor, primary airflow",DDC-SFP9,M-303,SFP-9-FLOW
+DA-9-PA,"Damper actuator, primary damper command",DDC-SFP9,M-303,SFP-9-DMP
+M-9-FAN,"Fan motor, series fan start/stop",DDC-SFP9,M-303,SFP-9-FAN-C
+CS-9-FAN,"Current switch, series fan status",DDC-SFP9,M-303,SFP-9-FAN-S
+VLV-9-HW,"Control valve actuator, heating valve command",DDC-SFP9,M-303,SFP-9-HWV
+BD-9-INL,"Primary inlet balancing damper, manual",-,M-303,"none (manual damper, no BAS connection)"

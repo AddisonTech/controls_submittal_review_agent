@@ -1,0 +1,42 @@
+SPECIFICATION EXCERPT (synthetic test document, case PB05)
+SECTION 23 09 93 SEQUENCES OF OPERATION FOR HVAC CONTROLS
+SYSTEM: Dedicated Outdoor Air System DOAS-5
+
+PART 1 GENERAL
+1.1 Provide a points schedule in tabular form for each HVAC system, with each row representing a hardware point, network point or configuration point.
+1.2 Alarm generation is the monitoring of a value, comparison of the value to alarm conditions and the creation of an alarm when the conditions set for the alarm are met.
+1.3 Values in this section are stated in inch-pound units. A submittal may state values in SI units when they convert to the specified value.
+1.4 The sequences below are the minimum required behavior. Do not change a specified value without approval.
+
+PART 3 EXECUTION, SEQUENCE OF OPERATION
+SECTION: 3.1 | Start and Stop
+3.1.1 The outdoor air damper shall open, and the supply fan shall not start until the damper end switch proves the damper open.
+3.1.2 The exhaust fan shall start 30 seconds after the supply fan is proven on.
+
+SECTION: 3.2 | Energy Recovery
+3.2.1 The energy recovery wheel shall run only when the exhaust fan is proven on.
+3.2.2 The wheel shall stop when the outdoor air temperature is between 55 °F and 65 °F, and shall slow down for frost protection below 20 °F.
+
+SECTION: 3.3 | Supply Air Temperature
+3.3.1 Outdoor air temperature shall be the lower of the two outdoor air temperature sensors DOAS-5-OAT1 and DOAS-5-OAT2.
+3.3.2 The supply air temperature setpoint shall be 65 °F in cooling and 70 °F in heating.
+
+SECTION: 3.4 | Safeties and Alarms
+3.4.1 A duct smoke detector shall stop both fans through a hardwired interlock and the BAS shall set a Level 1 alarm.
+3.4.2 The low limit thermostat shall stop the supply fan, close the outdoor air damper and open the heating valve fully through a hardwired interlock when the air leaving the heating coil falls below 40 °F.
+
+POINTS SCHEDULE: DOAS-5
+point_name | description | io_type | units | range | alarm
+DOAS-5-OAT1 | Outdoor air temperature 1 | AI | degF | -40 to 130 | -
+DOAS-5-OAT2 | Outdoor air temperature 2 | AI | degF | -40 to 130 | -
+DOAS-5-SAT | Supply air temperature | AI | degF | 30 to 130 | Level 3: 5 degF from setpoint for 15 min
+DOAS-5-SF-C | Supply fan start/stop | BO | - | Off/On | -
+DOAS-5-SF-S | Supply fan status | BI | - | Off/On | Level 2: status differs from command for 15 s
+DOAS-5-EF-C | Exhaust fan start/stop | BO | - | Off/On | -
+DOAS-5-EF-S | Exhaust fan status | BI | - | Off/On | Level 2: status differs from command for 15 s
+DOAS-5-ERW-C | Energy recovery wheel start/stop | BO | - | Off/On | -
+DOAS-5-OAD-ES | Outdoor air damper end switch | BI | - | Closed/Open | -
+DOAS-5-CCV | Cooling valve command | AO | % | 0 to 100 | -
+DOAS-5-HCV | Heating valve command | AO | % | 0 to 100 | -
+DOAS-5-SD | Duct smoke detector | BI | - | Normal/Alarm | Level 1: on trip
+DOAS-5-FZ | Low limit thermostat | BI | - | Normal/Trip | Level 2: on trip

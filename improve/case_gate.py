@@ -37,17 +37,18 @@ DEV_FOLDERS = {f.name: f for pair in scorecard.DEV_PAIRS for f in pair}
 CODE_FILES = (Path(sr.__file__), Path(rl.__file__))
 
 
-def gate_dir(root: Path) -> Path:
-    return root / GATE
+def gate_dir(root: Path, backend: str = "") -> Path:
+    """The gate folder for one backend. The default backend keeps <cases>\\_gate; others get _gate\\backends\\<name>."""
+    return root / GATE / "backends" / backend if backend else root / GATE
 
 
 def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def fingerprint(library: dict, config_path: Path, active: list[dict]) -> dict:
+def fingerprint(library: dict, config_path: Path, active: list[dict], backend: str = "") -> dict:
     """What a gate result was made with. accept refuses a report whose fingerprint no longer matches."""
-    return {"agent_version": sr.VERSION, "code_sha256": _sha(b"".join(p.read_bytes() for p in CODE_FILES)),
+    return {"backend": backend or "default", "agent_version": sr.VERSION, "code_sha256": _sha(b"".join(p.read_bytes() for p in CODE_FILES)),
             "prompt_version": sr.PROMPT_VERSION, "prompt_sha256": scorecard.prompt_sha256(),
             "library_version": library["library_version"], "library_sha256": rl.library_sha256(library),
             "config_sha256": _sha(Path(config_path).read_bytes()) if Path(config_path).is_file() else "defaults",
@@ -75,13 +76,13 @@ def dev_items(per_set: list[dict]) -> dict[str, str]:
     return items
 
 
-def load_baseline(root: Path) -> Optional[dict]:
-    path = gate_dir(root) / "baseline.json"
+def load_baseline(root: Path, backend: str = "") -> Optional[dict]:
+    path = gate_dir(root, backend) / "baseline.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
 
 
 def run(client, config: sr.ReviewConfig, library: dict, root: Path, dev_runs_dir: Path, scorecards_dir: Path,
-        config_path: Path, human: Optional[dict] = None, tool: str = "improve gate") -> dict:
+        config_path: Path, human: Optional[dict] = None, tool: str = "improve gate", backend: str = "") -> dict:
     active = active_cases(root)
     for c in active:  # refuse before any run, so a holdout is never reviewed
         if cases.package_folder(c).is_dir():
@@ -96,7 +97,7 @@ def run(client, config: sr.ReviewConfig, library: dict, root: Path, dev_runs_dir
             per_set.append({"set": folder.name, "kind": kind, "seconds": round(time.monotonic() - started, 1),
                             "dataset": state["run_metadata"].dataset, **scorecard.score_set(state, labels)})
             states[json.dumps(cases.package_hashes(folder), sort_keys=True)] = state
-    card = scorecard.build(per_set, client, library, human)
+    card = scorecard.build(per_set, client, library, human, backend)
 
     results = {}
     for c in active:
@@ -108,11 +109,11 @@ def run(client, config: sr.ReviewConfig, library: dict, root: Path, dev_runs_dir
             continue
         key = cases.package_key(c)
         if key not in states:
-            states[key] = sr.run_review(cases.package_folder(c), gate_dir(root) / "runs", client, config,
+            states[key] = sr.run_review(cases.package_folder(c), gate_dir(root, backend) / "runs", client, config,
                                         rule_library=library)
         status, detail = cases.check_case(c, states[key]["ordered_comments"])
         results[c["case_id"]] = {**entry, "status": status, "detail": detail}
-    return compare(card, results, library, root, scorecards_dir, config_path, active, tool)
+    return compare(card, results, library, root, scorecards_dir, config_path, active, tool, backend)
 
 
 def _metrics(card: dict, results: dict) -> dict:
@@ -130,8 +131,8 @@ def _metrics(card: dict, results: dict) -> dict:
 
 
 def compare(card: dict, results: dict, library: dict, root: Path, scorecards_dir: Path, config_path: Path,
-            active: list[dict], tool: str) -> dict:
-    base_card, base_cases = scorecard.baseline(scorecards_dir), load_baseline(root)
+            active: list[dict], tool: str, backend: str = "") -> dict:
+    base_card, base_cases = scorecard.baseline(scorecards_dir), load_baseline(root, backend)
     problems = scorecard.compare(card, base_card) if base_card else \
         ["no saved dev baseline scorecard (python -m improve eval --accept)"]
     prev = {}
@@ -150,7 +151,7 @@ def compare(card: dict, results: dict, library: dict, root: Path, scorecards_dir
         problems.append(f"{len(broken)} item(s) that passed in the accepted baseline now fail: {', '.join(broken)}")
     status = "FAIL" if problems else "PASS"
     return {"report_version": 1, "at": datetime.now().isoformat(timespec="seconds"), "tool": tool, "status": status,
-            "problems": problems, "fingerprint": fingerprint(library, config_path, active),
+            "problems": problems, "fingerprint": fingerprint(library, config_path, active, backend),
             "case_baseline": (base_cases or {}).get("accepted_at"), "dev_baseline": (base_card or {}).get("recorded_at"),
             "newly_fixed": fixed, "newly_broken": broken, "unchanged_pass": same_pass, "unchanged_fail": same_fail,
             "new_pass": [i for i in new if passed(now[i])], "new_open": [i for i in new if not passed(now[i])],
@@ -194,8 +195,8 @@ def render(report: dict) -> list[str]:
     return lines
 
 
-def save_report(root: Path, report: dict) -> Path:
-    folder = gate_dir(root) / "reports"
+def save_report(root: Path, report: dict, backend: str = "") -> Path:
+    folder = gate_dir(root, backend) / "reports"
     folder.mkdir(parents=True, exist_ok=True)
     stamp, n = datetime.now().strftime("%Y%m%d_%H%M%S"), 2
     path = folder / f"gate_{stamp}.json"
@@ -207,19 +208,23 @@ def save_report(root: Path, report: dict) -> Path:
     return path
 
 
-def latest_report(root: Path) -> Path:
-    reports = sorted((gate_dir(root) / "reports").glob("gate_*.json"), key=lambda p: p.stat().st_mtime)
+def latest_report(root: Path, backend: str = "") -> Path:
+    reports = sorted((gate_dir(root, backend) / "reports").glob("gate_*.json"), key=lambda p: p.stat().st_mtime)
     if not reports:
         raise SystemExit("No gate report yet. Run python -m improve gate first.")
     return reports[-1]
 
 
-def accept(root: Path, report_path: Path, current: dict, scorecards_dir: Path, reviewer: str, reason: str) -> dict:
+def accept(root: Path, report_path: Path, current: dict, scorecards_dir: Path, reviewer: str, reason: str,
+           backend: str = "") -> dict:
     """Make one gate report the accepted baseline. Refuses a failing or stale report."""
     report = json.loads(Path(report_path).read_text(encoding="utf-8"))
     if report["status"] != "PASS":
         raise SystemExit(f"{Path(report_path).name} is a gate FAIL; a failing result is never accepted. Fix the change "
                          "or retire a case that no longer holds, then run the gate again.")
+    if report["fingerprint"].get("backend", "default") != (backend or "default"):
+        raise SystemExit(f"{Path(report_path).name} was made on backend {report['fingerprint'].get('backend')}, not "
+                         f"{backend or 'default'}. Each backend accepts only its own gate reports.")
     stale = [k for k, v in current.items() if report["fingerprint"].get(k) != v]
     if stale:
         raise SystemExit(f"{Path(report_path).name} was made with a different {', '.join(stale)} than what is in place "
@@ -227,7 +232,7 @@ def accept(root: Path, report_path: Path, current: dict, scorecards_dir: Path, r
     base = {"accepted_at": datetime.now().isoformat(timespec="seconds"), "reviewer": reviewer, "reason": reason,
             "report": Path(report_path).name, "fingerprint": report["fingerprint"],
             "results": {cid: r["status"] for cid, r in report["cases"].items()}}
-    folder = gate_dir(root)
+    folder = gate_dir(root, backend)
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "baseline.json").write_text(json.dumps(base, indent=2) + "\n", encoding="utf-8")
     with (folder / "accepted.jsonl").open("a", encoding="utf-8") as fh:

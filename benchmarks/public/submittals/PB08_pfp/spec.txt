@@ -1,0 +1,35 @@
+SPECIFICATION EXCERPT (synthetic test document, case PB08)
+SECTION 23 09 93 SEQUENCES OF OPERATION FOR HVAC CONTROLS
+SYSTEM: Parallel Fan-Powered Terminal Unit PFP-8
+
+PART 1 GENERAL
+1.1 Provide a points schedule in tabular form for each HVAC system, with each row representing a hardware point, network point or configuration point.
+1.2 Alarm generation is the monitoring of a value, comparison of the value to alarm conditions and the creation of an alarm when the conditions set for the alarm are met.
+1.3 Values in this section are stated in inch-pound units. A submittal may state values in SI units when they convert to the specified value.
+1.4 The sequences below are the minimum required behavior. Do not change a specified value without approval.
+
+PART 3 EXECUTION, SEQUENCE OF OPERATION
+SECTION: 3.1 | Zone Temperature
+3.1.1 Occupied zone setpoints shall be 71 °F heating and 74 °F cooling; unoccupied setpoints shall be 60 °F heating and 85 °F cooling.
+
+SECTION: 3.2 | Primary Airflow
+3.2.1 The primary air damper shall modulate to hold the airflow setpoint between 250 cfm and 1400 cfm, rising with the cooling loop.
+3.2.2 In heating, the primary airflow setpoint shall stay at the minimum.
+
+SECTION: 3.3 | Parallel Fan and Heating
+3.3.1 The parallel fan shall start when the heating loop rises above 10 percent and stop when the heating loop falls to 0 percent.
+3.3.2 The heating valve shall not open unless the parallel fan is proven on.
+3.3.3 In heating, the discharge air temperature shall be limited to 95 °F.
+
+SECTION: 3.4 | Alarms
+3.4.1 If the fan status does not match its command for 15 seconds, a Level 2 fan failure alarm shall be set and the heating valve shall close.
+
+POINTS SCHEDULE: PFP-8
+point_name | description | io_type | units | range | alarm
+PFP-8-ZT | Zone temperature | AI | degF | 40 to 100 | -
+PFP-8-DAT | Discharge air temperature | AI | degF | 30 to 130 | -
+PFP-8-FLOW | Primary airflow | AI | cfm | 0 to 2000 | -
+PFP-8-DMP | Primary damper command | AO | % | 0 to 100 | -
+PFP-8-FAN-C | Parallel fan start/stop | BO | - | Off/On | -
+PFP-8-FAN-S | Parallel fan status | BI | - | Off/On | Level 2: status differs from command for 15 s
+PFP-8-HWV | Heating valve command | AO | % | 0 to 100 | -

@@ -1,0 +1,2314 @@
+{
+  "benchmark": "public",
+  "generator": "tools/make_public_bench.py",
+  "generator_version": "1.0.0",
+  "categories": {
+    "tag_mismatch": "a tag spelled differently between two documents",
+    "io_count_mismatch": "the drawings and the points list disagree on a panel's IO points",
+    "spare_io_low": "a panel left with less than 15 percent spare IO of one type",
+    "index_mismatch": "the drawing index and the sheets in the set disagree",
+    "sequence_point_missing": "a sequence step names a point that is on no drawing and in no points list",
+    "interlock_missing": "a specified interlock left out of, or weakened in, the submittal sequence",
+    "sensor_count_wrong": "fewer sensors than the specification requires"
+  },
+  "submittals": {
+    "PB01_vav_cool": {
+      "submittal": "PB01_vav_cool",
+      "system": "Cooling-Only VAV Terminal Unit VAV-1",
+      "template": "vav_cool",
+      "units_style": "ip",
+      "v2_lookalikes": [
+        "extra",
+        "local"
+      ],
+      "typical_sheet": true,
+      "clean": false,
+      "errors": [
+        {
+          "error_id": "PB01-E1",
+          "category": "spare_io_low",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R3:DDC-VAV1:AI",
+              ""
+            ]
+          ],
+          "description": "panel DDC-VAV1 AI: capacity 10, 6 used, 3 reserved, 10 percent spare, under 15 percent"
+        },
+        {
+          "error_id": "PB01-E2",
+          "category": "tag_mismatch",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R1:VAV-1-FLOW:MISSING_FROM_POINTS",
+              ""
+            ],
+            [
+              "v1",
+              "R1:VAV-1-FLWO:NO_SCOPE",
+              ""
+            ]
+          ],
+          "description": "the points list spells VAV-1-FLOW as VAV-1-FLWO (panel DDC-VAV1 AI-05)"
+        },
+        {
+          "error_id": "PB01-E3",
+          "category": "interlock_missing",
+          "part": "v2",
+          "kind": "absent",
+          "anchors": [
+            [
+              "spec",
+              "3.2.3",
+              ""
+            ]
+          ],
+          "description": "3.2.3: paragraph left out of the submittal"
+        },
+        {
+          "error_id": "PB01-E4",
+          "category": "sensor_count_wrong",
+          "part": "v2",
+          "kind": "absent",
+          "anchors": [
+            [
+              "spec_points",
+              "VAV-1-ZT3",
+              "row"
+            ]
+          ],
+          "description": "VAV-1-ZT3 left out of the points list and the drawing list"
+        }
+      ],
+      "clean_items": [
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R1:AHU-1-SF-STS:NO_SCOPE",
+            ""
+          ],
+          "expected": "unresolved",
+          "description": "AHU-1-SF-STS is read from the BAS network, so it has no hardwired point and no scope line"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "panel DDC-VAV1 DI: capacity 20, 1 used, 16 reserved, exactly 15 percent spare, which meets the 15 percent minimum"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "the points list names VAV-1-DAT as VAV-1-DA-TEMP, which the legend declares as an ALIAS"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "trunk cable CBL-001 is 260 ft on G-002 and 79.2 m on W-101, the same length in two units"
+        },
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R5:CBL-101",
+            ""
+          ],
+          "expected": "drafting_convention",
+          "description": "T-201 shows CBL-101 at a nominal length; its note says field lengths are on the panel wiring sheet"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "drawing",
+            "BD-1-INL",
+            "connected_points"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        }
+      ]
+    },
+    "PB02_pfp": {
+      "submittal": "PB02_pfp",
+      "system": "Parallel Fan-Powered Terminal Unit PFP-2",
+      "template": "pfp",
+      "units_style": "si",
+      "v2_lookalikes": [
+        "alarm_words",
+        "di"
+      ],
+      "typical_sheet": false,
+      "clean": false,
+      "errors": [
+        {
+          "error_id": "PB02-E1",
+          "category": "index_mismatch",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R4:IO-101:TITLE_MISMATCH",
+              ""
+            ]
+          ],
+          "description": "the index calls IO-101 'Panel DDC-PFP2 I/O' but the sheet is titled 'Panel DDC-PFP2 IO'"
+        },
+        {
+          "error_id": "PB02-E2",
+          "category": "sequence_point_missing",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R1:PFP-2-ISO-V:MISSING_FROM_DRAWINGS",
+              ""
+            ],
+            [
+              "v1",
+              "R1:PFP-2-ISO-V:MISSING_FROM_POINTS",
+              ""
+            ]
+          ],
+          "description": "the sequence step 'DDC-PFP2 closes PFP-2-ISO-V when the parallel fan fails' names PFP-2-ISO-V; the scope schedule requires it on the drawings and the points list, and neither has it"
+        },
+        {
+          "error_id": "PB02-E3",
+          "category": "interlock_missing",
+          "part": "v2",
+          "kind": "present",
+          "anchors": [
+            [
+              "sub",
+              "3.3.2",
+              ""
+            ],
+            [
+              "spec",
+              "3.3.2",
+              ""
+            ]
+          ],
+          "description": "3.3.2: interlock variant planted: The heating valve opens on heating demand, and the parallel fan normally runs whenever the valve is open."
+        },
+        {
+          "error_id": "PB02-E4",
+          "category": "tag_mismatch",
+          "part": "v2",
+          "kind": "present",
+          "anchors": [
+            [
+              "points",
+              "PFP-2-FAN-S",
+              "device_tag"
+            ],
+            [
+              "drawing",
+              "CS-2-FAN",
+              "connected_points"
+            ]
+          ],
+          "description": "PFP-2-FAN-S device tag CS-2-FNA on the points list, CS-2-FAN on the drawing list"
+        }
+      ],
+      "clean_items": [
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R1:AHU-2-OCC-MODE:NO_SCOPE",
+            ""
+          ],
+          "expected": "unresolved",
+          "description": "AHU-2-OCC-MODE is read from the BAS network, so it has no hardwired point and no scope line"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "panel DDC-PFP2 DI: capacity 20, 1 used, 16 reserved, exactly 15 percent spare, which meets the 15 percent minimum"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "the points list names PFP-2-ZT as PFP-2-ZONE-T, which the legend declares as an ALIAS"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "trunk cable CBL-001 is 260 ft on G-002 and 79.2 m on W-101, the same length in two units"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "PFP-2-FAN-C",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "PFP-2-FAN-S",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "PFP-2-ZT",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "PFP-2-DAT",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "PFP-2-FLOW",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "PFP-2-FAN-S",
+            "alarm"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        }
+      ]
+    },
+    "PB03_sfp": {
+      "submittal": "PB03_sfp",
+      "system": "Series Fan-Powered Terminal Unit SFP-3",
+      "template": "sfp",
+      "units_style": "dual",
+      "v2_lookalikes": [
+        "extra",
+        "local"
+      ],
+      "typical_sheet": true,
+      "clean": false,
+      "errors": [
+        {
+          "error_id": "PB03-E1",
+          "category": "spare_io_low",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R3:DDC-SFP3:DO",
+              ""
+            ]
+          ],
+          "description": "panel DDC-SFP3 DO: capacity 4, 1 used, 3 reserved, 0 percent spare, under 15 percent"
+        },
+        {
+          "error_id": "PB03-E2",
+          "category": "io_count_mismatch",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R2:DDC-SFP3:AO-02:MISSING_IN_POINTS",
+              ""
+            ],
+            [
+              "v1",
+              "R1:SFP-3-HWV:MISSING_FROM_POINTS",
+              ""
+            ]
+          ],
+          "description": "the drawings show 2 AO points on panel DDC-SFP3; the points list has 1 (SFP-3-HWV at AO-02 is missing)"
+        },
+        {
+          "error_id": "PB03-E3",
+          "category": "tag_mismatch",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R1:SFP-3-ZT2:MISSING_FROM_POINTS",
+              ""
+            ],
+            [
+              "v1",
+              "R1:SFP-3-ZT7:NO_SCOPE",
+              ""
+            ]
+          ],
+          "description": "the points list spells SFP-3-ZT2 as SFP-3-ZT7 (panel DDC-SFP3 AI-02)"
+        },
+        {
+          "error_id": "PB03-E4",
+          "category": "sensor_count_wrong",
+          "part": "v2",
+          "kind": "present",
+          "anchors": [
+            [
+              "sub",
+              "3.1.2",
+              ""
+            ],
+            [
+              "spec",
+              "3.1.2",
+              ""
+            ]
+          ],
+          "description": "3.1.2: contra variant planted: The controller uses the average of SFP-3-ZT1 and SFP-3-ZT2 as the zone temperature; SFP-3-ZT3 is for display only."
+        },
+        {
+          "error_id": "PB03-E5",
+          "category": "interlock_missing",
+          "part": "v2",
+          "kind": "absent",
+          "anchors": [
+            [
+              "spec",
+              "3.2.2",
+              ""
+            ]
+          ],
+          "description": "3.2.2: paragraph left out of the submittal"
+        }
+      ],
+      "clean_items": [
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R1:AHU-3-SF-STS:NO_SCOPE",
+            ""
+          ],
+          "expected": "unresolved",
+          "description": "AHU-3-SF-STS is read from the BAS network, so it has no hardwired point and no scope line"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "panel DDC-SFP3 DI: capacity 20, 1 used, 16 reserved, exactly 15 percent spare, which meets the 15 percent minimum"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "the points list names SFP-3-DAT as SFP-3-DA-TEMP, which the legend declares as an ALIAS"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "trunk cable CBL-001 is 260 ft on G-002 and 79.2 m on W-101, the same length in two units"
+        },
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R5:CBL-101",
+            ""
+          ],
+          "expected": "drafting_convention",
+          "description": "T-201 shows CBL-101 at a nominal length; its note says field lengths are on the panel wiring sheet"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "SFP-3-ZT1",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "SFP-3-ZT2",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "SFP-3-ZT3",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "SFP-3-DAT",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "SFP-3-FLOW",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "drawing",
+            "BD-3-INL",
+            "connected_points"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        }
+      ]
+    },
+    "PB04_ddv": {
+      "submittal": "PB04_ddv",
+      "system": "Dual-Duct VAV Terminal Unit DDV-4",
+      "template": "ddv",
+      "units_style": "ip",
+      "v2_lookalikes": [
+        "alarm_words",
+        "deg",
+        "local"
+      ],
+      "typical_sheet": false,
+      "clean": false,
+      "errors": [
+        {
+          "error_id": "PB04-E1",
+          "category": "index_mismatch",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R4:M-101:MISSING_FROM_SET",
+              ""
+            ]
+          ],
+          "description": "the index lists M-101 but the set has no such sheet"
+        },
+        {
+          "error_id": "PB04-E2",
+          "category": "io_count_mismatch",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R2:DDC-DDV4:AO-02:TYPE_MISMATCH",
+              ""
+            ]
+          ],
+          "description": "DDV-4-HDMP at panel DDC-DDV4 AO-02 is AO on the drawings and DO on the points list, so the AO and DO counts disagree"
+        },
+        {
+          "error_id": "PB04-E3",
+          "category": "interlock_missing",
+          "part": "v2",
+          "kind": "absent",
+          "anchors": [
+            [
+              "spec",
+              "3.2.4",
+              ""
+            ]
+          ],
+          "description": "3.2.4: paragraph left out of the submittal"
+        },
+        {
+          "error_id": "PB04-E4",
+          "category": "tag_mismatch",
+          "part": "v2",
+          "kind": "present",
+          "anchors": [
+            [
+              "points",
+              "DDV-4-CFLOW",
+              "device_tag"
+            ],
+            [
+              "drawing",
+              "FS-4-CD",
+              "connected_points"
+            ]
+          ],
+          "description": "DDV-4-CFLOW device tag FS-4-DC on the points list, FS-4-CD on the drawing list"
+        }
+      ],
+      "clean_items": [
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R1:AHU-4-SF-STS:NO_SCOPE",
+            ""
+          ],
+          "expected": "unresolved",
+          "description": "AHU-4-SF-STS is read from the BAS network, so it has no hardwired point and no scope line"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "panel DDC-DDV4 AO: capacity 20, 2 used, 15 reserved, exactly 15 percent spare, which meets the 15 percent minimum"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "the points list names DDV-4-ZT as DDV-4-ZONE-T, which the legend declares as an ALIAS"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "trunk cable CBL-001 is 260 ft on G-002 and 79.2 m on W-101, the same length in two units"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DDV-4-ZT",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DDV-4-CFLOW",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DDV-4-HFLOW",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DDV-4-CDMP",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DDV-4-HDMP",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DDV-4-DAT1",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DDV-4-DAT2",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DDV-4-CFLOW",
+            "alarm"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "drawing",
+            "MX-4-DD",
+            "connected_points"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        }
+      ]
+    },
+    "PB05_doas": {
+      "submittal": "PB05_doas",
+      "system": "Dedicated Outdoor Air System DOAS-5",
+      "template": "doas",
+      "units_style": "si",
+      "v2_lookalikes": [
+        "di",
+        "extra"
+      ],
+      "typical_sheet": true,
+      "clean": false,
+      "errors": [
+        {
+          "error_id": "PB05-E1",
+          "category": "index_mismatch",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R4:P-101:MISSING_FROM_INDEX",
+              ""
+            ]
+          ],
+          "description": "sheet P-101 is in the set but not in the drawing index"
+        },
+        {
+          "error_id": "PB05-E2",
+          "category": "sequence_point_missing",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R1:DOAS-5-ERW-SPD:NO_SCOPE",
+              ""
+            ]
+          ],
+          "description": "the sequence step 'DDC-DOAS5 slows the wheel through DOAS-5-ERW-SPD for frost protection' names DOAS-5-ERW-SPD, which is on no drawing, in no points list and in no scope schedule"
+        },
+        {
+          "error_id": "PB05-E3",
+          "category": "spare_io_low",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R3:DDC-DOAS5:DI",
+              ""
+            ]
+          ],
+          "description": "panel DDC-DOAS5 DI: capacity 8, 5 used, 3 reserved, 0 percent spare, under 15 percent"
+        },
+        {
+          "error_id": "PB05-E4",
+          "category": "interlock_missing",
+          "part": "v2",
+          "kind": "present",
+          "anchors": [
+            [
+              "sub",
+              "3.1.1",
+              ""
+            ],
+            [
+              "spec",
+              "3.1.1",
+              ""
+            ]
+          ],
+          "description": "3.1.1: interlock variant planted: The outdoor air damper and the supply fan start together when the unit is enabled."
+        },
+        {
+          "error_id": "PB05-E5",
+          "category": "sensor_count_wrong",
+          "part": "v2",
+          "kind": "absent",
+          "anchors": [
+            [
+              "spec_points",
+              "DOAS-5-OAT2",
+              "row"
+            ]
+          ],
+          "description": "DOAS-5-OAT2 left out of the points list and the drawing list"
+        }
+      ],
+      "clean_items": [
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R1:BLDG-5-OCC-MODE:NO_SCOPE",
+            ""
+          ],
+          "expected": "unresolved",
+          "description": "BLDG-5-OCC-MODE is read from the BAS network, so it has no hardwired point and no scope line"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "panel DDC-DOAS5 AO: capacity 20, 2 used, 15 reserved, exactly 15 percent spare, which meets the 15 percent minimum"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "the points list names DOAS-5-SAT as DOAS-5-SA-TEMP, which the legend declares as an ALIAS"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "trunk cable CBL-001 is 260 ft on G-002 and 79.2 m on W-101, the same length in two units"
+        },
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R5:CBL-101",
+            ""
+          ],
+          "expected": "drafting_convention",
+          "description": "T-201 shows CBL-101 at a nominal length; its note says field lengths are on the panel wiring sheet"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-5-SF-C",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-5-SF-S",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-5-EF-C",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-5-EF-S",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-5-ERW-C",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-5-OAD-ES",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-5-SD",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-5-FZ",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-5-OAT1",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-5-OAT2",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-5-SAT",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-5-SAT",
+            "alarm"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        }
+      ]
+    },
+    "PB06_cwp": {
+      "submittal": "PB06_cwp",
+      "system": "Condenser Water System CWS-6",
+      "template": "cwp",
+      "units_style": "dual",
+      "v2_lookalikes": [
+        "alarm_words",
+        "extra",
+        "local"
+      ],
+      "typical_sheet": true,
+      "clean": true,
+      "errors": [],
+      "clean_items": [
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R1:CHW-6-CH1-ENABLE:NO_SCOPE",
+            ""
+          ],
+          "expected": "unresolved",
+          "description": "CHW-6-CH1-ENABLE is read from the BAS network, so it has no hardwired point and no scope line"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "panel DDC-CWS6A DI: capacity 20, 5 used, 12 reserved, exactly 15 percent spare, which meets the 15 percent minimum"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "the points list names CWS-6-CWS-T as CWS-6-CW-SUPPLY-T, which the legend declares as an ALIAS"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "trunk cable CBL-001 is 260 ft on G-002 and 79.2 m on W-101, the same length in two units"
+        },
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R5:CBL-101",
+            ""
+          ],
+          "expected": "drafting_convention",
+          "description": "T-201 shows CBL-101 at a nominal length; its note says field lengths are on the panel wiring sheet"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-6-BASIN-T",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-6-CWS-T",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-6-CWR-T",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-6-CT1-FAN-S",
+            "alarm"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-6-CT1-VIB",
+            "alarm"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-6-CT2-FAN-S",
+            "alarm"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-6-CT2-VIB",
+            "alarm"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-6-BASIN-LVL",
+            "alarm"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-6-CWS-T",
+            "alarm"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-6-CWP1-S",
+            "alarm"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-6-CWP2-S",
+            "alarm"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "drawing",
+            "TG-6-CWS",
+            "connected_points"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        }
+      ]
+    },
+    "PB07_vav_cool": {
+      "submittal": "PB07_vav_cool",
+      "system": "Cooling-Only VAV Terminal Unit VAV-7",
+      "template": "vav_cool",
+      "units_style": "si",
+      "v2_lookalikes": [
+        "alarm_words",
+        "local"
+      ],
+      "typical_sheet": false,
+      "clean": false,
+      "errors": [
+        {
+          "error_id": "PB07-E1",
+          "category": "io_count_mismatch",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R2:DDC-VAV7:AI-06:MISSING_IN_POINTS",
+              ""
+            ],
+            [
+              "v1",
+              "R1:VAV-7-CO2:MISSING_FROM_POINTS",
+              ""
+            ]
+          ],
+          "description": "the drawings show 6 AI points on panel DDC-VAV7; the points list has 5 (VAV-7-CO2 at AI-06 is missing)"
+        },
+        {
+          "error_id": "PB07-E2",
+          "category": "sensor_count_wrong",
+          "part": "v2",
+          "kind": "present",
+          "anchors": [
+            [
+              "sub",
+              "3.1.2",
+              ""
+            ],
+            [
+              "spec",
+              "3.1.2",
+              ""
+            ]
+          ],
+          "description": "3.1.2: contra variant planted: Zone temperature is the average of the two zone sensors VAV-7-ZT1 and VAV-7-ZT2."
+        },
+        {
+          "error_id": "PB07-E3",
+          "category": "interlock_missing",
+          "part": "v2",
+          "kind": "present",
+          "anchors": [
+            [
+              "sub",
+              "3.2.3",
+              ""
+            ],
+            [
+              "spec",
+              "3.2.3",
+              ""
+            ]
+          ],
+          "description": "3.2.3: interlock variant planted: The damper stays at minimum for the first five minutes of the Occupied mode."
+        }
+      ],
+      "clean_items": [
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R1:AHU-7-SF-STS:NO_SCOPE",
+            ""
+          ],
+          "expected": "unresolved",
+          "description": "AHU-7-SF-STS is read from the BAS network, so it has no hardwired point and no scope line"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "panel DDC-VAV7 DI: capacity 20, 1 used, 16 reserved, exactly 15 percent spare, which meets the 15 percent minimum"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "the points list names VAV-7-DAT as VAV-7-DA-TEMP, which the legend declares as an ALIAS"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "trunk cable CBL-001 is 260 ft on G-002 and 79.2 m on W-101, the same length in two units"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "VAV-7-ZT1",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "VAV-7-ZT2",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "VAV-7-ZT3",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "VAV-7-DAT",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "VAV-7-FLOW",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "VAV-7-FLOW",
+            "alarm"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "drawing",
+            "BD-7-INL",
+            "connected_points"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        }
+      ]
+    },
+    "PB08_pfp": {
+      "submittal": "PB08_pfp",
+      "system": "Parallel Fan-Powered Terminal Unit PFP-8",
+      "template": "pfp",
+      "units_style": "ip",
+      "v2_lookalikes": [
+        "deg",
+        "extra"
+      ],
+      "typical_sheet": true,
+      "clean": false,
+      "errors": [
+        {
+          "error_id": "PB08-E1",
+          "category": "spare_io_low",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R3:DDC-PFP8:AO",
+              ""
+            ]
+          ],
+          "description": "panel DDC-PFP8 AO: capacity 4, 2 used, 2 reserved, 0 percent spare, under 15 percent"
+        },
+        {
+          "error_id": "PB08-E2",
+          "category": "tag_mismatch",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R1:PFP-8-HWV:MISSING_FROM_POINTS",
+              ""
+            ],
+            [
+              "v1",
+              "R1:PFP-8-HVW:NO_SCOPE",
+              ""
+            ]
+          ],
+          "description": "the points list spells PFP-8-HWV as PFP-8-HVW (panel DDC-PFP8 AO-02)"
+        },
+        {
+          "error_id": "PB08-E3",
+          "category": "interlock_missing",
+          "part": "v2",
+          "kind": "absent",
+          "anchors": [
+            [
+              "spec",
+              "3.3.2",
+              ""
+            ]
+          ],
+          "description": "3.3.2: paragraph left out of the submittal"
+        },
+        {
+          "error_id": "PB08-E4",
+          "category": "tag_mismatch",
+          "part": "v2",
+          "kind": "present",
+          "anchors": [
+            [
+              "points",
+              "PFP-8-DAT",
+              "device_tag"
+            ],
+            [
+              "drawing",
+              "TT-8-DA",
+              "connected_points"
+            ]
+          ],
+          "description": "PFP-8-DAT device tag TT-8-AD on the points list, TT-8-DA on the drawing list"
+        }
+      ],
+      "clean_items": [
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R1:AHU-8-OCC-MODE:NO_SCOPE",
+            ""
+          ],
+          "expected": "unresolved",
+          "description": "AHU-8-OCC-MODE is read from the BAS network, so it has no hardwired point and no scope line"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "panel DDC-PFP8 DI: capacity 20, 1 used, 16 reserved, exactly 15 percent spare, which meets the 15 percent minimum"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "the points list names PFP-8-ZT as PFP-8-ZONE-T, which the legend declares as an ALIAS"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "trunk cable CBL-001 is 260 ft on G-002 and 79.2 m on W-101, the same length in two units"
+        },
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R5:CBL-101",
+            ""
+          ],
+          "expected": "drafting_convention",
+          "description": "T-201 shows CBL-101 at a nominal length; its note says field lengths are on the panel wiring sheet"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "PFP-8-ZT",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "PFP-8-DAT",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "PFP-8-FLOW",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "PFP-8-DMP",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "PFP-8-HWV",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        }
+      ]
+    },
+    "PB09_sfp": {
+      "submittal": "PB09_sfp",
+      "system": "Series Fan-Powered Terminal Unit SFP-9",
+      "template": "sfp",
+      "units_style": "si",
+      "v2_lookalikes": [
+        "di",
+        "local"
+      ],
+      "typical_sheet": false,
+      "clean": false,
+      "errors": [
+        {
+          "error_id": "PB09-E1",
+          "category": "index_mismatch",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R4:W-101:TITLE_MISMATCH",
+              ""
+            ]
+          ],
+          "description": "the index calls W-101 'Panel DDC-SFP9 Field Wiring' but the sheet is titled 'Panel DDC-SFP9 Wiring'"
+        },
+        {
+          "error_id": "PB09-E2",
+          "category": "sequence_point_missing",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R1:SFP-9-FAN-SPD:MISSING_FROM_DRAWINGS",
+              ""
+            ],
+            [
+              "v1",
+              "R1:SFP-9-FAN-SPD:MISSING_FROM_POINTS",
+              ""
+            ]
+          ],
+          "description": "the sequence step 'DDC-SFP9 resets the fan speed through SFP-9-FAN-SPD at balancing' names SFP-9-FAN-SPD; the scope schedule requires it on the drawings and the points list, and neither has it"
+        },
+        {
+          "error_id": "PB09-E3",
+          "category": "interlock_missing",
+          "part": "v2",
+          "kind": "present",
+          "anchors": [
+            [
+              "sub",
+              "3.3.2",
+              ""
+            ],
+            [
+              "spec",
+              "3.3.2",
+              ""
+            ]
+          ],
+          "description": "3.3.2: interlock variant planted: The heating valve modulates on the heating loop."
+        },
+        {
+          "error_id": "PB09-E4",
+          "category": "sensor_count_wrong",
+          "part": "v2",
+          "kind": "absent",
+          "anchors": [
+            [
+              "spec_points",
+              "SFP-9-ZT3",
+              "row"
+            ]
+          ],
+          "description": "SFP-9-ZT3 left out of the points list and the drawing list"
+        }
+      ],
+      "clean_items": [
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R1:AHU-9-SF-STS:NO_SCOPE",
+            ""
+          ],
+          "expected": "unresolved",
+          "description": "AHU-9-SF-STS is read from the BAS network, so it has no hardwired point and no scope line"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "panel DDC-SFP9 DI: capacity 20, 1 used, 16 reserved, exactly 15 percent spare, which meets the 15 percent minimum"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "the points list names SFP-9-DAT as SFP-9-DA-TEMP, which the legend declares as an ALIAS"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "trunk cable CBL-001 is 260 ft on G-002 and 79.2 m on W-101, the same length in two units"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "SFP-9-FAN-C",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "SFP-9-FAN-S",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "SFP-9-ZT1",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "SFP-9-ZT2",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "SFP-9-ZT3",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "SFP-9-DAT",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "SFP-9-FLOW",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "drawing",
+            "BD-9-INL",
+            "connected_points"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        }
+      ]
+    },
+    "PB10_ddv": {
+      "submittal": "PB10_ddv",
+      "system": "Dual-Duct VAV Terminal Unit DDV-10",
+      "template": "ddv",
+      "units_style": "dual",
+      "v2_lookalikes": [
+        "alarm_words",
+        "extra"
+      ],
+      "typical_sheet": true,
+      "clean": false,
+      "errors": [
+        {
+          "error_id": "PB10-E1",
+          "category": "tag_mismatch",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R1:DDV-10-HFLOW:MISSING_FROM_POINTS",
+              ""
+            ],
+            [
+              "v1",
+              "R1:DDV-10-HFLWO:NO_SCOPE",
+              ""
+            ]
+          ],
+          "description": "the points list spells DDV-10-HFLOW as DDV-10-HFLWO (panel DDC-DDV10 AI-03)"
+        },
+        {
+          "error_id": "PB10-E2",
+          "category": "io_count_mismatch",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R2:DDC-DDV10:AO-01:TYPE_MISMATCH",
+              ""
+            ]
+          ],
+          "description": "DDV-10-CDMP at panel DDC-DDV10 AO-01 is AO on the drawings and DO on the points list, so the AO and DO counts disagree"
+        },
+        {
+          "error_id": "PB10-E3",
+          "category": "interlock_missing",
+          "part": "v2",
+          "kind": "present",
+          "anchors": [
+            [
+              "sub",
+              "3.2.4",
+              ""
+            ],
+            [
+              "spec",
+              "3.2.4",
+              ""
+            ]
+          ],
+          "description": "3.2.4: interlock variant planted: Both deck dampers go to minimum in the Unoccupied mode."
+        },
+        {
+          "error_id": "PB10-E4",
+          "category": "sensor_count_wrong",
+          "part": "v2",
+          "kind": "present",
+          "anchors": [
+            [
+              "sub",
+              "3.3.1",
+              ""
+            ],
+            [
+              "spec",
+              "3.3.1",
+              ""
+            ]
+          ],
+          "description": "3.3.1: contra variant planted: Discharge air temperature is read from DDV-10-DAT1; one sensor is enough downstream of the mixing section."
+        }
+      ],
+      "clean_items": [
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R1:AHU-10-SF-STS:NO_SCOPE",
+            ""
+          ],
+          "expected": "unresolved",
+          "description": "AHU-10-SF-STS is read from the BAS network, so it has no hardwired point and no scope line"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "panel DDC-DDV10 AO: capacity 20, 2 used, 15 reserved, exactly 15 percent spare, which meets the 15 percent minimum"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "the points list names DDV-10-ZT as DDV-10-ZONE-T, which the legend declares as an ALIAS"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "trunk cable CBL-001 is 260 ft on G-002 and 79.2 m on W-101, the same length in two units"
+        },
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R5:CBL-101",
+            ""
+          ],
+          "expected": "drafting_convention",
+          "description": "T-201 shows CBL-101 at a nominal length; its note says field lengths are on the panel wiring sheet"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DDV-10-ZT",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DDV-10-CFLOW",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DDV-10-HFLOW",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DDV-10-DAT1",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DDV-10-DAT2",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DDV-10-CFLOW",
+            "alarm"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        }
+      ]
+    },
+    "PB11_doas": {
+      "submittal": "PB11_doas",
+      "system": "Dedicated Outdoor Air System DOAS-11",
+      "template": "doas",
+      "units_style": "ip",
+      "v2_lookalikes": [
+        "deg",
+        "di",
+        "local"
+      ],
+      "typical_sheet": false,
+      "clean": false,
+      "errors": [
+        {
+          "error_id": "PB11-E1",
+          "category": "index_mismatch",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R4:P-101:MISSING_FROM_INDEX",
+              ""
+            ]
+          ],
+          "description": "sheet P-101 is in the set but not in the drawing index"
+        },
+        {
+          "error_id": "PB11-E2",
+          "category": "sequence_point_missing",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R1:DOAS-11-ERW-SPD:NO_SCOPE",
+              ""
+            ]
+          ],
+          "description": "the sequence step 'DDC-DOAS11 slows the wheel through DOAS-11-ERW-SPD for frost protection' names DOAS-11-ERW-SPD, which is on no drawing, in no points list and in no scope schedule"
+        },
+        {
+          "error_id": "PB11-E3",
+          "category": "spare_io_low",
+          "part": "v1",
+          "kind": "present",
+          "anchors": [
+            [
+              "v1",
+              "R3:DDC-DOAS11:DO",
+              ""
+            ]
+          ],
+          "description": "panel DDC-DOAS11 DO: capacity 6, 3 used, 3 reserved, 0 percent spare, under 15 percent"
+        },
+        {
+          "error_id": "PB11-E4",
+          "category": "interlock_missing",
+          "part": "v2",
+          "kind": "present",
+          "anchors": [
+            [
+              "sub",
+              "3.4.1",
+              ""
+            ],
+            [
+              "spec",
+              "3.4.1",
+              ""
+            ]
+          ],
+          "description": "3.4.1: interlock variant planted: On a duct smoke detector alarm the BAS stops both fans and sets a Level 1 alarm."
+        },
+        {
+          "error_id": "PB11-E5",
+          "category": "tag_mismatch",
+          "part": "v2",
+          "kind": "present",
+          "anchors": [
+            [
+              "points",
+              "DOAS-11-SF-S",
+              "device_tag"
+            ],
+            [
+              "drawing",
+              "CS-11-SF",
+              "connected_points"
+            ]
+          ],
+          "description": "DOAS-11-SF-S device tag CS-11-FS on the points list, CS-11-SF on the drawing list"
+        }
+      ],
+      "clean_items": [
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R1:BLDG-11-OCC-MODE:NO_SCOPE",
+            ""
+          ],
+          "expected": "unresolved",
+          "description": "BLDG-11-OCC-MODE is read from the BAS network, so it has no hardwired point and no scope line"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "panel DDC-DOAS11 DI: capacity 20, 5 used, 12 reserved, exactly 15 percent spare, which meets the 15 percent minimum"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "the points list names DOAS-11-SAT as DOAS-11-SA-TEMP, which the legend declares as an ALIAS"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "trunk cable CBL-001 is 260 ft on G-002 and 79.2 m on W-101, the same length in two units"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-11-SF-C",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-11-SF-S",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-11-EF-C",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-11-EF-S",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-11-ERW-C",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-11-OAD-ES",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-11-SD",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-11-FZ",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-11-OAT1",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-11-OAT2",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-11-SAT",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-11-CCV",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-11-HCV",
+            "units_range"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "DOAS-11-SAT",
+            "alarm"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "drawing",
+            "DPG-11-FLT",
+            "connected_points"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        }
+      ]
+    },
+    "PB12_cwp": {
+      "submittal": "PB12_cwp",
+      "system": "Condenser Water System CWS-12",
+      "template": "cwp",
+      "units_style": "ip",
+      "v2_lookalikes": [
+        "di",
+        "extra",
+        "local"
+      ],
+      "typical_sheet": false,
+      "clean": true,
+      "errors": [],
+      "clean_items": [
+        {
+          "part": "v1",
+          "anchor": [
+            "v1",
+            "R1:CHW-12-CH1-ENABLE:NO_SCOPE",
+            ""
+          ],
+          "expected": "unresolved",
+          "description": "CHW-12-CH1-ENABLE is read from the BAS network, so it has no hardwired point and no scope line"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "panel DDC-CWS12A DI: capacity 20, 5 used, 12 reserved, exactly 15 percent spare, which meets the 15 percent minimum"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "the points list names CWS-12-CWS-T as CWS-12-CW-SUPPLY-T, which the legend declares as an ALIAS"
+        },
+        {
+          "part": "v1",
+          "anchor": null,
+          "expected": "no finding",
+          "description": "trunk cable CBL-001 is 260 ft on G-002 and 79.2 m on W-101, the same length in two units"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-12-CT1-FAN-C",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-12-CT1-FAN-S",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-12-CT1-VIB",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-12-CT2-FAN-C",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-12-CT2-FAN-S",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-12-CT2-VIB",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-12-BASIN-LVL",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-12-HTR-C",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-12-CWP1-C",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-12-CWP1-S",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-12-CWP2-C",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "points",
+            "CWS-12-CWP2-S",
+            "io_type"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        },
+        {
+          "part": "v2",
+          "anchor": [
+            "drawing",
+            "TG-12-CWS",
+            "connected_points"
+          ],
+          "expected": "not_an_error",
+          "description": "table difference that is a correct look-alike (units in another system, DI or DO for BI or BO, reworded alarm, or a local device with no BAS point)"
+        }
+      ]
+    }
+  },
+  "totals": {
+    "submittals": 12,
+    "clean_submittals": 2,
+    "planted_errors": 42,
+    "per_category": {
+      "tag_mismatch": 8,
+      "io_count_mismatch": 4,
+      "spare_io_low": 5,
+      "index_mismatch": 5,
+      "sequence_point_missing": 4,
+      "interlock_missing": 10,
+      "sensor_count_wrong": 6
+    },
+    "clean_items": 154
+  }
+}

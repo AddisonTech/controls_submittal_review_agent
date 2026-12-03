@@ -1,0 +1,8 @@
+point_name,description,ddc_hardware_id,io_type,units,range,settings,alarm,device_tag
+DDV-4-ZT,Zone temperature,DDC-DDV4,AI,°F,40-100,,,TS-4-Z
+DDV-4-CFLOW,Cold deck airflow,DDC-DDV4,AI,cfm,0-2000,,"L3 low alarm under 70% of setpoint, 5 min delay",FS-4-DC
+DDV-4-HFLOW,Hot deck airflow,DDC-DDV4,AI,cfm,0-2000,,,FS-4-HD
+DDV-4-CDMP,Cold deck damper command,DDC-DDV4,AO,%,0-100,,,DA-4-CD
+DDV-4-HDMP,Hot deck damper command,DDC-DDV4,AO,%,0-100,,,DA-4-HD
+DDV-4-DAT1,Discharge air temperature 1,DDC-DDV4,AI,°F,30-130,,,TT-4-DA1
+DDV-4-DAT2,Discharge air temperature 2,DDC-DDV4,AI,°F,30-130,,,TT-4-DA2

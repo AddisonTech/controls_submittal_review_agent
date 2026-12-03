@@ -1,0 +1,11 @@
+device_tag,description,ddc_hardware_id,sheet,connected_points
+TS-3-Z1,"Zone temperature sensor, zone temperature 1",DDC-SFP3,M-303,SFP-3-ZT1
+TS-3-Z2,"Zone temperature sensor, zone temperature 2",DDC-SFP3,M-303,SFP-3-ZT2
+TS-3-Z3,"Zone temperature sensor, zone temperature 3",DDC-SFP3,M-303,SFP-3-ZT3
+TT-3-DA,"Temperature sensor, discharge air temperature",DDC-SFP3,M-303,SFP-3-DAT
+FS-3-AF,"Airflow sensor, primary airflow",DDC-SFP3,M-303,SFP-3-FLOW
+DA-3-PA,"Damper actuator, primary damper command",DDC-SFP3,M-303,SFP-3-DMP
+M-3-FAN,"Fan motor, series fan start/stop",DDC-SFP3,M-303,SFP-3-FAN-C
+CS-3-FAN,"Current switch, series fan status",DDC-SFP3,M-303,SFP-3-FAN-S
+VLV-3-HW,"Control valve actuator, heating valve command",DDC-SFP3,M-303,SFP-3-HWV
+BD-3-INL,"Primary inlet balancing damper, manual",-,M-303,"none (manual damper, no BAS connection)"

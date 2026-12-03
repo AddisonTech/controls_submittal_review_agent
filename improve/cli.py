@@ -9,18 +9,46 @@ from typing import Optional
 
 import rule_library as rl
 import submittal_review as sr
+import engines as en
 from improve import ROOT, case_gate, cases, holdouts, logs, mark, proposals, scorecard
 from improve.paths import job_dir, job_dirs, jobs_root
 
 EVAL_RUNS = ROOT / "scorecards" / "runs"  # synthetic dev set runs, never committed
 
 
-def _client(args, config, client):
+def _backend(args, config) -> tuple[str, str]:
+    """(backend, model) from --backend/--model and api_config.json; recorded replies count as the default backend."""
+    if args.classifier == "recorded":
+        return "ollama", config.model_name
+    return en.resolve_backend(args.backend, args.model, config, en.load_api_config(Path(args.api_config)))
+
+
+def _key(args, config=None) -> str:
+    """The backend's name for its own baselines: empty for the default, so earlier files stay the default's."""
+    config = config or sr.load_config(Path(args.config))
+    return en.backend_key(*_backend(args, config), config)
+
+
+def _cards(args, config=None) -> Path:
+    return scorecard.cards_dir_for(Path(args.scorecards_dir), _key(args, config))
+
+
+def _client(args, config, client, folders=()):
     if client is not None:
         return client
     if args.classifier == "recorded":
         return sr.RecordedResponseClient(sr.DEFAULT_RESPONSES)
-    return sr.OllamaClient(config, args.ollama_url)
+    backend, model = _backend(args, config)
+    if backend == "claude":
+        for folder in folders:  # a package that is not a frozen public or synthetic set stays local without --allow-cloud
+            en.check_cloud_allowed(model, Path(folder), args.allow_cloud)
+    return en.make_backend(backend, model, config, args.ollama_url, api=en.load_api_config(Path(args.api_config)),
+                           run_label=f"improve {args.command}")
+
+
+def _spend(c) -> None:
+    if en.spend_line(c):
+        print(en.spend_line(c))
 
 
 def _library(args) -> dict:
@@ -37,16 +65,21 @@ def _eval(args, client, library: dict, tool: str) -> dict:
     config = sr.load_config(Path(args.config))
     c = _client(args, config, client)
     per_set = scorecard.run_sets(scorecard.DEV_PAIRS, c, config, library, Path(args.runs_dir), tool)
-    return scorecard.build(per_set, c, library, _human(args, library))
+    _spend(c)
+    return scorecard.build(per_set, c, library, _human(args, library), _key(args, config))
 
 
 def _gate(args, client, library: dict, tool: str) -> tuple[dict, Path]:
     """The correction gate (every case plus the dev set) with this library; the report is saved in the case store."""
     config = sr.load_config(Path(args.config))
     root = cases.cases_root(args.cases_dir)
-    report = case_gate.run(_client(args, config, client), config, library, root, Path(args.runs_dir),
-                           Path(args.scorecards_dir), Path(args.config), _human(args, library), tool)
-    return report, case_gate.save_report(root, report)
+    key = _key(args, config)
+    folders = [cases.package_folder(c) for c in case_gate.active_cases(root) if cases.package_folder(c).is_dir()]
+    c = _client(args, config, client, folders)
+    report = case_gate.run(c, config, library, root, Path(args.runs_dir), _cards(args, config), Path(args.config),
+                           _human(args, library), tool, key)
+    _spend(c)
+    return report, case_gate.save_report(root, report, key)
 
 
 # ---------------------------------------------------------------------------
@@ -56,7 +89,7 @@ def _gate(args, client, library: dict, tool: str) -> tuple[dict, Path]:
 def cmd_run(args, client) -> int:
     job = job_dir(jobs_root(args.jobs_dir), args.job)
     config = sr.load_config(Path(args.config))
-    state = sr.run_review(Path(args.input), job / "runs", _client(args, config, client), config,
+    state = sr.run_review(Path(args.input), job / "runs", _client(args, config, client, [Path(args.input)]), config,
                           rule_library=_library(args))
     run_dir = Path(state["output_folder_path"])
     print(f"Run {run_dir.name} saved in job {job.name}: {len(state['ordered_comments'])} comments. "
@@ -182,7 +215,7 @@ def cmd_cases(args, client) -> int:
                          logs.now())
         print(f"{c['case_id']} retired and kept with its reason; the gate no longer runs it.")
         return 0
-    base = (case_gate.load_baseline(root) or {}).get("results", {})
+    base = (case_gate.load_baseline(root, _key(args)) or {}).get("results", {})
     rows = cases.load_cases(root, include_retired=args.all)
     examples = [c for c in cases.load_examples() if c["case_id"] not in {r["case_id"] for r in rows}]
     print(f"Case store {root}: {len(rows)} case(s); {len(examples)} synthetic example(s) from the repo")
@@ -224,9 +257,9 @@ def cmd_approve(args, client) -> int:
     reviewer = logs.reviewer_name(args.reviewer)
     reason = logs.one_line(args.reason, "reason")
     cand = proposals.candidate_library(library, proposal, rule, reviewer, reason, sr.PROMPT_VERSION)
-    base = scorecard.baseline(Path(args.scorecards_dir))
+    base = scorecard.baseline(_cards(args))
     if not base:
-        raise SystemExit("No saved baseline scorecard. Run python -m improve eval --accept first.")
+        raise SystemExit("No saved baseline scorecard for this backend. Run python -m improve eval --accept first.")
     report, report_path = _gate(args, client, cand, "improve approve")  # every saved case plus the dev set
     card, problems = report["card"], report["problems"]
     print("\n".join(scorecard.render(card, scorecard.delta(card, base))))
@@ -237,7 +270,7 @@ def cmd_approve(args, client) -> int:
         print("Not approved. The draft stays pending; the live library is unchanged.")
         return 1
     Path(args.library).write_text(json.dumps(cand, indent=2) + "\n", encoding="utf-8")
-    saved = scorecard.save(card, Path(args.scorecards_dir), as_baseline=True)
+    saved = scorecard.save(card, _cards(args), as_baseline=True)
     new = cand["rules"][-1]
     proposals.close(root, args.proposal, "approved", {"rule_id": new["id"], "library_version": cand["library_version"],
                                                        "reviewer": reviewer, "reason": reason, "scorecard": saved.name})
@@ -262,7 +295,7 @@ def cmd_reject(args, client) -> int:
 
 def cmd_eval(args, client) -> int:
     library = _library(args)
-    cards = Path(args.scorecards_dir)
+    cards = _cards(args)
     card = _eval(args, client, library, "improve eval")
     prev, base = scorecard.last_saved(cards), scorecard.baseline(cards)
     print("\n".join(scorecard.render(card, scorecard.delta(card, prev))))
@@ -279,16 +312,16 @@ def cmd_eval(args, client) -> int:
 
 
 def cmd_gate(args, client) -> int:
-    base = scorecard.baseline(Path(args.scorecards_dir))
+    base = scorecard.baseline(_cards(args))
     if not base:
-        print("GATE FAIL: no saved baseline scorecard (python -m improve eval --accept)")
+        print("GATE FAIL: no saved baseline scorecard for this backend (python -m improve eval --accept)")
         return 1
     report, path = _gate(args, client, _library(args), "improve gate")
     card, problems = report["card"], report["problems"]
     print("\n".join(scorecard.render(card, scorecard.delta(card, base))))
     print("\n".join(case_gate.render(report)))
     if args.save:
-        scorecard.save(card, Path(args.scorecards_dir))
+        scorecard.save(card, _cards(args))
     print(f"Report: {path.with_suffix('.txt')}")
     if problems:
         print("GATE FAIL: " + "; ".join(problems))
@@ -299,19 +332,20 @@ def cmd_gate(args, client) -> int:
 
 def cmd_accept(args, client) -> int:
     root = cases.cases_root(args.cases_dir)
-    path = Path(args.report) if args.report else case_gate.latest_report(root)
-    current = case_gate.fingerprint(_library(args), Path(args.config), case_gate.active_cases(root))
+    key = _key(args)
+    path = Path(args.report) if args.report else case_gate.latest_report(root, key)
+    current = case_gate.fingerprint(_library(args), Path(args.config), case_gate.active_cases(root), key)
     reason = logs.one_line(args.reason or "accepted after a gate pass", "reason")
-    base = case_gate.accept(root, path, current, Path(args.scorecards_dir), logs.reviewer_name(args.reviewer), reason)
+    base = case_gate.accept(root, path, current, _cards(args), logs.reviewer_name(args.reviewer), reason, key)
     passing = sum(s == "pass" for s in base["results"].values())
-    print(f"Accepted {path.name} as the baseline: {len(base['results'])} case(s), {passing} passing. "
-          f"Case baseline {case_gate.gate_dir(root) / 'baseline.json'}; dev baseline "
-          f"{Path(args.scorecards_dir) / 'baseline.json'}.")
+    print(f"Accepted {path.name} as the baseline for backend {key or 'default'}: {len(base['results'])} case(s), "
+          f"{passing} passing. Case baseline {case_gate.gate_dir(root, key) / 'baseline.json'}; dev baseline "
+          f"{_cards(args) / 'baseline.json'}.")
     return 0
 
 
 def cmd_history(args, client) -> int:
-    path = Path(args.scorecards_dir) / "history.jsonl"
+    path = _cards(args) / "history.jsonl"
     lines = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()] if path.is_file() else []
     latest = {}
     for h in lines:
@@ -390,6 +424,9 @@ def parser() -> argparse.ArgumentParser:
     common.add_argument("--config", default=str(sr.DEFAULT_CONFIG))
     common.add_argument("--classifier", choices=("ollama", "recorded"), default="ollama")
     common.add_argument("--ollama-url", default=sr.DEFAULT_OLLAMA_URL)
+    en.add_backend_args(common)
+    common.add_argument("--allow-cloud", action="store_true",
+                        help="let the Claude backend send packages that are not frozen public or synthetic sets")
     sub = ap.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("run", parents=[common], help="run the v1 review on a package into a job folder")
@@ -494,6 +531,6 @@ def main(argv: Optional[list[str]] = None, client=None) -> int:
     args = parser().parse_args(argv)
     try:
         return COMMANDS[args.command](args, client)
-    except (sr.ModelUnavailableError, ValueError, FileNotFoundError) as exc:
+    except (sr.ModelUnavailableError, ValueError, FileNotFoundError, en.BudgetExceeded) as exc:
         print(f"[stopped] {exc}")
         return 1

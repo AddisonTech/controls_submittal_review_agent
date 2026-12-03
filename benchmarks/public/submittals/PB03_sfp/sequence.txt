@@ -1,0 +1,5 @@
+SEQ: DDC-SFP3 averages SFP-3-ZT1, SFP-3-ZT2 and SFP-3-ZT3 for zone control
+SEQ: DDC-SFP3 starts SFP-3-FAN-C and proves SFP-3-FAN-S before opening SFP-3-DMP
+SEQ: DDC-SFP3 holds SFP-3-FLOW at the primary airflow setpoint
+SEQ: DDC-SFP3 modulates SFP-3-HWV and limits SFP-3-DAT in heating
+SEQ: DDC-SFP3 reads AHU-3-SF-STS from the BAS network

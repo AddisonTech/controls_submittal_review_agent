@@ -1,0 +1,13 @@
+point_name,description,ddc_hardware_id,io_type,units,range,settings,alarm,device_tag
+DOAS-5-OAT1,Outdoor air temperature 1,DDC-DOAS5,AI,degC,-40 to 54.4,,,TT-5-OA1
+DOAS-5-SAT,Supply air temperature,DDC-DOAS5,AI,degC,-1.1 to 54.4,,Level 3: 2.8 degC from setpoint for 15 min,TT-5-SA
+DOAS-5-SF-C,Supply fan start/stop,DDC-DOAS5,DO,-,Off/On,,,VFD-5-SF
+DOAS-5-SF-S,Supply fan status,DDC-DOAS5,DI,-,Off/On,,Level 2: status differs from command for 15 s,CS-5-SF
+DOAS-5-EF-C,Exhaust fan start/stop,DDC-DOAS5,DO,-,Off/On,,,VFD-5-EF
+DOAS-5-EF-S,Exhaust fan status,DDC-DOAS5,DI,-,Off/On,,Level 2: status differs from command for 15 s,CS-5-EF
+DOAS-5-ERW-C,Energy recovery wheel start/stop,DDC-DOAS5,DO,-,Off/On,,,WM-5-ERW
+DOAS-5-OAD-ES,Outdoor air damper end switch,DDC-DOAS5,DI,-,Closed/Open,,,ES-5-OAD
+DOAS-5-CCV,Cooling valve command,DDC-DOAS5,AO,%,0 to 100,,,VLV-5-CC
+DOAS-5-HCV,Heating valve command,DDC-DOAS5,AO,%,0 to 100,,,VLV-5-HC
+DOAS-5-SD,Duct smoke detector,DDC-DOAS5,DI,-,Normal/Alarm,,Level 1: on trip,SD-5-SA
+DOAS-5-FZ,Low limit thermostat,DDC-DOAS5,DI,-,Normal/Trip,,Level 2: on trip,FZ-5-HC
