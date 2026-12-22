@@ -151,7 +151,7 @@ try {
 Write-Host ""
 if ($smoke -eq 0) {
     Write-Host "PASS"
-    Write-Host "Next: README.txt, section FIRST_RUN."
+    Write-Host "Next: README.md, section FIRST_RUN."
     exit 0
 }
 Write-Host "FAIL (the scorecard above shows what differed)"
