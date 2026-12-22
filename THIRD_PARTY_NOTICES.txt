@@ -1,5 +1,5 @@
 THIRD PARTY NOTICES (P4-C2)
-Controls Submittal Review Agent - Addison Smith (addsmi1720) - MIT License
+Controls Submittal Review Agent - Addison Smith - MIT License
 
 The project itself is MIT licensed (see LICENSE). It uses these, unmodified:
 

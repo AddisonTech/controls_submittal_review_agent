@@ -1,6 +1,6 @@
 """Controls Submittal Review Agent v2 (phases 0 to 5 plus the v2 engines and spec compliance review).
 
-Student: Addison Smith (addsmi1720). License: MIT.
+Student: Addison Smith. License: MIT.
 Build Guide: Smith_Controls_Submittal_Review_Agent_Build_Guide_REVISED.txt
 Build Standards: 40-10 AGENT PRO BUILD STANDARDS
 
